@@ -1,6 +1,6 @@
 <html>
 	<head>
-		<title>DCS Defenders Robotics</title>
+		<title>DCS Defender Robotics</title>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/header.php"; ?>
   
 	</head>
@@ -10,7 +10,7 @@
 		<div class="position-relative h-20rem">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
-				<h2>DCS Defenders Robotics #15815</h2>
+				<h2>DCS Defender Robotics #15815</h2>
 				<h1 class="display-3 text-shadow-3">PowerPlay</h1>			
 			</div>
 		</div>		
@@ -40,7 +40,7 @@
 						</tr>
 						<tr>
 							<td class="p-2 ps-0"><span class="badge bg-dark">Awards</span></td>
-							<td class="p-2">Design Award 1st place (Kentwood), Design Award 2nd place (Fruitport), Innovation Award 3rd place (Fruitport)</td>
+							<td class="p-2">Design Award 1st place (Kentwood), Design Award 2nd place (Fruitport), Innovate Award 3rd place (Fruitport), Inspire Award 1st Place (Fruitport)</td>
 						</tr>
 
 					</tbody>

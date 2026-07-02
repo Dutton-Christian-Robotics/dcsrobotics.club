@@ -3,7 +3,7 @@
 	$private = $_GET['pwd'] == "6729";
 ?><html>
 	<head>
-		<title>DCS Defenders Robotics</title>
+		<title>DCS Defender Robotics</title>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/header.php"; ?>
   
 	</head>
@@ -13,7 +13,7 @@
 		<div class="position-relative h-20rem">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
-				<h2>DCS Defenders Robotics #15815</h2>
+				<h2>DCS Defender Robotics #15815</h2>
 				<h1 class="display-3 text-shadow-3">Rover Ruckus</h1>			
 			</div>
 		</div>		

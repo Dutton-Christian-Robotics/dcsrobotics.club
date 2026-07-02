@@ -1,3 +1,5 @@
+import { sortObjectArray } from "/includes/library.js";
+
 export class FtcEvent {
 	seasonCode;
 	eventCode;
@@ -30,6 +32,28 @@ export class FtcEvent {
 	
 	team(teamNumber) {
 		return this.teams.get(`${teamNumber}`);
+	}
+	
+	matchCount() {
+		return this.matches.size;
+	}
+	
+	teamsByRank() {
+		console.debug(sortObjectArray(
+				Array.from(this.teams.values()).filter((t) => !!t.eventRank()),
+				(x) => x.eventRank()
+			));
+		return sortObjectArray(
+			Array.from(this.teams.values()).filter((t) => !!t.eventRank()),
+			(x) => x.eventRank()
+		);
+	}
+	
+	hasNextMatch() {
+		return Array.from(this.matches.values()).filter((m) => !m.hasBeenPlayed).length;
+	}
+	nextMatch() {
+		return Array.from(this.matches.values()).find((m) => !m.hasBeenPlayed);
 	}
 	
 }
@@ -123,7 +147,7 @@ export class FtcTeam {
 		if (Object.hasOwn(this, 'stats') && !!this.stats) {
 			return this.stats.rank;
 		} else {
-			return "";
+			return null;
 		}
 	}
 	
@@ -228,6 +252,7 @@ export class FtcScoutApi extends DataApi {
 	
 	static teamEventStatsMapper = {
 		"rank": "rank",
+		"rankingPoints": "rp",
 		"teamNumber": "teamNumber",
 		"wins": "wins",
 		"losses": "losses",
@@ -332,6 +357,32 @@ export class FtcScoutApi extends DataApi {
 		await this.addTeamsToEvent(event);
 
 		return event;
+	}
+
+}
+
+export class DcsApi extends FtcScoutApi {
+	baseUrl = "http://dcsrobotics.club:3000/";
+	
+	getEventMatchesData(eventCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}event/${season}/${eventCode}/matches`);
+	}
+	
+	getEventData(eventCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}event/${season}/${eventCode}`);
+	}
+	
+	getEventTeamsData(eventCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}event/${season}/${eventCode}/teams`);
+	
+	}
+	
+	getTeamData(teamCode) {
+		return fetch(`${this.baseUrl}team/${teamCode}`);
+	
 	}
 
 }

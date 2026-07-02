@@ -10,11 +10,14 @@
 					<a class="nav-link" href="/">Home</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" href="/2025-2026">DECODE</a>
+					<a class="nav-link" href="/2026-2027">BIOBUZZ</a>
 				</li>
 
 				<li class="nav-item">
 					<a class="nav-link" href="/history">History</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/awards">Awards</a>
 				</li>
 
 				<li class="nav-item d-none">

@@ -3,7 +3,7 @@
 	$private = $_GET['pwd'] == "6729";
 ?><html>
 	<head>
-		<title>DCS Defenders Robotics</title>
+		<title>DCS Defender Robotics</title>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/header.php"; ?>
   
 	</head>
@@ -13,7 +13,7 @@
 		<div class="position-relative h-20rem">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
-				<h2>DCS Defenders Robotics #15815</h2>
+				<h2>DCS Defender Robotics #15815</h2>
 				<h1 class="display-3 text-shadow-3">SKYSTONE</h1>			
 			</div>
 		</div>		
@@ -82,8 +82,10 @@
 							</ul>
 						</div>	
 					</div>
-					<div class="card-footer d-flex">
+					<div class="card-footer d-flex justify-content-between">
 						<button onclick="window.open('https://theorangealliance.org/events/1920-FIM-BC2/rankings');" target="_new" class="btn btn-secondary btn-sm">Orange Alliance Results</button>
+						<a href="/2019-2020/events/mistate" class="btn btn-dark btn-sm text-white" role="button">Details</a>
+
 				
 					</div>
 				</div>

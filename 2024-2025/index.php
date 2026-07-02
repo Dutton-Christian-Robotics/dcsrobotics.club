@@ -13,7 +13,7 @@
 		<div class="position-relative h-20rem">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
-				<h2>DCS Defenders Robotics #15815</h2>
+				<h2>DCS Defender Robotics #15815</h2>
 				<h1 class="display-3 text-shadow-3">Into The Deep</h1>			
 			</div>
 		</div>	
@@ -229,6 +229,10 @@
 			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_fruitport24/photo_03.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
 			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_fruitport24/photo_04.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
 			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_fruitport24/photo_05.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
+			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_fruitport24/ticket.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
+			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_states24/sharks.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
+			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_states24/PXL_20241214_175458160.MP.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
+			<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/images/photos_states24/team.jpg" class="mh-6rem border border-3 border-white rounded"/></a>
 		</div>
 
 

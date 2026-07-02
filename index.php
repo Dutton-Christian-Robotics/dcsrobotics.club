@@ -1,6 +1,133 @@
-<html>
+<?
+	// $banner = array(
+	// 	"icon" => "fa-tower-cell",
+	// 	"title" => "Want to watch the big reveal for DECODE?",
+	// 	"body" => "<a href=\"https://www.youtube.com/watch?v=tRlcAwgMx5Q\" target=\"_blank\" class=\"text-black\">Watch the live reveal on Youtube</a> on Saturday September 6, 2025 at 12pm EDT."
+	// );
+	// $banner = array(
+	// 	"icon" => "fa-circle-video",
+	// 	"title" => "Can't make it for States?",
+	// 	"body" => "Follow match results <a href=\"/2025-2026/events/mistate\" class=\"link-dark\">here</a>, on <a href=\"https://www.facebook.com/groups/765245077170799\" target=\"_blank\" class=\"link-dark\">Facebook</a>, or watch the <a href=\"https://fimav.us/live/USMICMP2MC\" target=\"blank\" class=\"link-dark\">livestream</a>!"		
+	// );
+	$teamAnnouncements = [
+		// array(
+		// 	"title" => "Thank You!",
+		// 	"icon" => "fa-hand-holding-heart",
+		// 	"body" => [
+		// 		"Thank you all for your support throughout our DECODE season. We're planning some off-season events to continue the robotics excitement. Stay tuned!"
+		// 		// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
+		// 	],
+		// ),
+		// array(
+		// 	"title" => "We're Headed to States!",
+		// 	"icon" => "fa-mitten",
+		// 	"body" => [
+		// 		'The NW Michigan State Championship in Muskegon will take place Friday December 12th and Saturday the 13th. Match results will be available here on our website.',
+		// 		// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
+		// 	],
+		// 	"linkUrl" => "/2025-2026/events/mistate",
+		// 	"linkText" => "Details"
+		// ),
+		// array(
+		// 	"title" => "Join us at Ottawa Hills, November 8&mdash;Live or Online",
+		// 	"icon" => "fa-tower-cell",
+		// 	"body" => [
+		// 		'<span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.',
+		// 	],
+		// 	"linkUrl" => "/2025-2026/events/grandrapids",
+		// 	"linkText" => "Details"
+		// ),
+		// array(
+		// 	"title" => "Get Your Robotics Gear!",
+		// 	"icon" => "fa-shirt",
+		// 	"body" => [
+		// 		'Every team member needs their robotics apparel! Please complete this sign-up form by September 28.',
+		// 	],
+		// 	"linkUrl" => "https://docs.google.com/spreadsheets/d/1gZst8G2aXRMLEenR24ZiOmU8dyFDc4XLFa1WDicvlHQ/edit?gid=0#gid=0",
+		// 	"linkText" => "Sign-up for robotics apparel",
+		// 	"linkTarget" => "new"
+		// ),
+		array(
+			"title" => "Interested in Robotics?",
+			"icon" => "fa-pen-field",
+			"body" => [
+				'It might still be summer, but we\'re already thinking about the exciting new season ahead. If your student might be interested in joining the team, please complete this sign-up form and join us for a mandatory parents\' meeting September 1, from 7pm to 8pm.'
+			],
+			"linkUrl" => "https://docs.google.com/document/d/1JiMgtDT-7B_qOsd0K6962Qv7utclDapGXxprZa5uGl8/edit?tab=t.0",
+			"linkText" => "Sign-up Now",
+			"linkTarget" => "new"
+		),
+		array(
+			"title" => "BIOBUZZ is Coming!",
+			"icon" => "fa-bullhorn",
+			// "body" => [
+			// 	'It might still be summer, but we\'re already thinking about the exciting new season ahead. If your student might be interested in joining the team, please complete this sign-up form and join us for a mandatory parents\' meeting September 1, from 7pm to 8pm.'
+			// ],
+			"linkUrl" => "/images/promo_flyer_2627.png",
+			"linkText" => "See the Promo Flyer",
+			"linkTarget" => "new"
+		),
+		// array(
+		// 	"title" => "Register Your Team Member",
+		// 	"icon" => "fa-pen-field",
+		// 	"body" => [
+		// 		'To be an official member of our team, the FIRST organization requires all student team members to be formally registered by their parent or guardian. Only registered students may attend FTC competitions. If you\'re interested, <a href="https://www.firstinspires.org/resource-library/youth-registration-system" target="_new" class="text-black">you can learn more about this process</a>.',
+		// 	],
+		// 	"linkUrl" => "https://my.firstinspires.org/JoinTeam/Welcome/6aa5fbca-7a8c-11ef-a561-00505699b848",
+		// 	"linkText" => "Register Now",
+		// 	"linkTarget" => "new"
+		// ),
+		// array(
+		// 	"title" => "The State Championship is here!",
+		// 	"icon" => "fa-circle-exclamation",
+		// 	"body" => [
+		// 		'From earning third place for the Inspire Award at our Fruitport competition, we\'re headed to the Michigan state championship in December.',
+		// 		'<a href="/2024-2025/events/mistate" class="link-dark">Event Details, with Results</a> &bull; <a href="/2024-2025/events/mistate/schedule.php" class="link-dark">Schedule</a> &bull; <a href="https://www.twitch.tv/theorangealliance1" target="_new">Live Stream</a>'
+		// 	],
+		// 	"linkUrl" => "/2025-2026/practice_schedule_25-26.pdf",
+		// 	"linkText" => "Download it right here",
+		// 	"linkTarget" => "new"
+		// ),
+		// array(
+		// 	"title" => "Practice Schedule for 2025-2026",
+		// 	"icon" => "fa-calendar-days",
+		// 	"body" => [
+		// 		'Need the practice and competition schedule for the year?',
+		// 	],
+		// 	"linkUrl" => "/2025-2026/practice_schedule_25-26.pdf",
+		// 	"linkText" => "Download it right here",
+		// 	"linkTarget" => "new"
+		// ),
+		// array(
+		// 	"title" => "Thanks for a great season!",
+		// 	"icon" => "fa-heart",
+		// 	"body" => [
+		// 		'Our 2024-2025 "Into the Deep" season has officially drawn to close. If we plan any post-season activities, we\'ll let you know through this page, our Facebook page, and the DCS app.',
+		// 	]
+		// ),
+	];
+	
+	$seasonInformation = array(
+		"name" => "BIOBUZZ",
+		"url" => "/2026-2027",
+		"icon" => "fa-bee",
+		"body" => [
+			'The game for the 26-27 season is named "BIOBUZZ". Details of the game will be released on September 12, 2026.'
+		],
+		// "highlights" => [
+			// 'Finished in 18th place in our division during our third time at the Michigan State Championship; selected as a partner for Alliance 4.',
+			// 'Finished in 10th place and were part of Alliance 3 at the <a href="/2024-2025/events/fruitport">Fruitport qualification event</a> <b>and advanced to state championship!</b>',
+		// 	'Finished first place and captain of Alliance 1, and won the Inspire Award at the <a href="/2025-2026/events/grandrapids">Grand Rapids qualification event</a>. If we hadn\'t <i>already</i> been qualified to states, we would have qualified here as well.',
+		// 	'Finished ninth place, part of Alliance 2, and won the Think Award at the <a href="/2025-2026/events/kentwood">Kentwood qualification event</a>. All this together has earned us a trip to the State Championship in Muskegon!',
+		// 	'Finished 19th in our division at the Michigan State NW Championship, with a record of 3 wins and 4 losses.'
+		// ]
+	);
+
+
+
+?><html>
 	<head>
-		<title>DCS Defenders Robotics</title>
+		<title>Dutton Christian Defender Robotics</title>
   		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/header.php"; ?>
 	</head>
 	<body>
@@ -8,17 +135,19 @@
 		<div class="position-relative h-20rem">
 			<div id="front-img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
-				<h1 class="display-3 mb-0 pb-0 text-shadow-3">DCS Defenders Robotics</h1>
+				<h1 class="display-3 mb-0 pb-0 text-shadow-3">Dutton Christian Defender Robotics</h1>
 				<h2>FTC Team #15815</h2>
 			</div>
 		</div>
-		<div class="d-none bg-warning p-3 gap-4 justify-content-center fs-4">
-			<i class="fa-solid fa-tower-cell fa-3x text-black-50"></i>
-			<div>
-				<div class="fw-bold">Want to watch the big reveal for "DECODE"?</div>
-				<div><a href="https://www.youtube.com/watch?v=tRlcAwgMx5Q" target="_blank" class="text-black">Watch the live reveal on Youtube</a> on Saturday September 6, 2025 at 12pm EDT.</div>
+		<? if (!!$banner) { ?>
+			<div class="d-flex bg-warning p-3 gap-4 justify-content-center fs-4">
+				<i class="fa-solid <?= $banner['icon'] ?> fa-3x text-black-50"></i>
+				<div>
+					<div class="fw-bold"><?= $banner['title'] ?></div>
+					<div><?= $banner['body'] ?></div>
+				</div>
 			</div>
-		</div>
+		<? } ?>
 		<div class="p-3 p-md-5 mt-3 mt-md-0 gap-5 d-flex flex-column flex-md-row text-white align-items-md-start justify-content-lg-center">
 			<div class="order-1 order-md-0 flex-basis-sm-40rem d-none">
 				<img src="/images/team_11-02-23.jpg" class="w-100 rounded" style=""/>
@@ -29,7 +158,7 @@
 				<div class="card-body p-0 p-lg-4 text-shadow-1">
 					<i class="fa-duotone fa-house-chimney fa-5x float-end"></i>
 					<h5 class="card-title text-headline fw-normal fs-2 border-bottom w-75 mb-3">Welcome!</h5>
-					<p class="fs-5">Welcome to the home for Dutton Christian School's FTC robotics team, #15815. The team is currently in its eighth season, having started in the 2018-2019 academic year. Our FIRST Tech Challenge team includes approximately twenty students in grades 6, 7, and 8.</p>
+					<p class="fs-5">Welcome to the home for Dutton Christian School's FTC robotics team, #15815. The team is currently going into its ninth season, having started in the 2018-2019 academic year. Our FIRST Tech Challenge team includes approximately twenty students in grades 6, 7, and 8.</p>
 					<p class="fs-5"><a href="https://duttonchristianschool.org" target="_blank" class="text-white">Dutton Christian School</a> is a private Christian school located to the south of Grand Rapids, Michigan. The school offers pre-K through 8th grades.</p>
 				</div>
 				
@@ -37,86 +166,26 @@
 			<div class="card text-bg-warning order-md-2" style="max-width:clamp(40rem, 45rem, 98vw);">
 				<div class="card-body mt-3">
 					<h5 class="card-title text-headline text-warning-emphasis fs-3 text-center mb-3">Team Announcements</h5>
-					<div class="d-flex gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-tower-cell fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-						<div class="fs-4 fw-bold">Join us at Ottawa Hills, November 8&mdash;Live or Online</div>
-							<div><span xclass="d-none"><a href="https://www.youtube.com/watch?v=rNXn5fO0kLs" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>
-							<div class="text-end mt-3"><a href="/2025-2026/events/grandrapids" class="link-dark">Details</a></div>
-					
-						</div>
-					</div>
 
-					<div class="d-none gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-shirt fa-5x text-black-50 fa-fw"></i></div>
-						<div>
-							<div class="fs-4 fw-bold">Get Your Robotics Gear!</div>
-							<div class="">
-								
-								<div>Every team member needs their robotics apparel! Please complete this sign-up form by September 28.</div>
-								<div class="text-end mt-3"><a href="https://docs.google.com/spreadsheets/d/1gZst8G2aXRMLEenR24ZiOmU8dyFDc4XLFa1WDicvlHQ/edit?gid=0#gid=0" target="_new" class="link-dark">Sign-up for robotics apparel</a></div>
-							</div>
-						</div>
-					</div>
-					<div class="d-none gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-pen-field fa-5x text-black-50 fa-fw"></i></div>
-						<div>
-							<div class="fs-4 fw-bold">Register Your Team Member</div>
-							<div class="">
-								<div class="">The FIRST organization requires all student team members to be formally registered by their parent or guardian. Only registered students may attend FTC competitions.</div>
-								<div class="text-end mt-3"><a href="https://my.firstinspires.org/JoinTeam/Welcome/6aa5fbca-7a8c-11ef-a561-00505699b848" target="_new" class="link-dark">Register Now</a>!</div>
-							</div>
-						</div>
-					</div>
-					<div class="d-none gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-tower-cell fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-						<div class="fs-4 fw-bold">Can't make it to Fruitport on November 23?</div>
-							<div><a href="https://www.twitch.tv/theorangealliance3" target="_blank" class="text-black">Watch us on the live event stream</a>, courtesy of the Orange Alliance. You can also visit the <a href="https://ftc-events.firstinspires.org/2024/USMIFRQ2" target="_blank" class="text-black">FTC Event page</button> for results.</div>
-							<div class="text-end mt-3"><a href="/2024-2025/events/fruitport" class="link-dark">Details</a></div>
+					<? foreach ($teamAnnouncements as $announcement) { ?>
 
-						</div>
-					</div>
-					<div class="d-none gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-circle-exclamation fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-						<div class="fs-4 fw-bold">The State Championship is here!</div>
-							<div>From earning third place for the Inspire Award at our Fruitport competition, we're headed to the Michigan state championship in December.</div>
-							<div class="text-end mt-3"><a href="/2024-2025/events/mistate" class="link-dark">Event Details, with Results</a> &bull; <a href="/2024-2025/events/mistate/schedule.php" class="link-dark">Schedule</a> &bull; <a href="https://www.twitch.tv/theorangealliance1" target="_new">Live Stream</a></div>
-
-					
-						</div>
-					</div>
-					<div class="d-none" xclass="d-flex gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-file-pen fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-							<div class="fs-4 fw-bold">Official Registration Form</div>
-							<div>
-								<div class="">To be an official member of our team, FTC asks that all students be registered in the official FTC system. If you're interested, <a href="https://www.firstinspires.org/resource-library/youth-registration-system" target="_new" class="text-black">you can learn more about this process</a>.</div>
-								<div class="text-end mt-3"><a href="https://my.firstinspires.org/JoinTeam/Welcome/cbf89751-883c-11f0-b4d4-00505699b848" target="_new" class="link-dark">Register Now</a></div>
+						<div class="d-flex gap-3 mt-4 fs-5">
+							<div><i class="fa-duotone <?= $announcement['icon'] ?> fa-5x text-black-50 fa-fw"></i></div>
+							<div class="w-100">
+							<div class="fs-4 fw-bold"><?= $announcement['title'] ?></div>
+								<? if (array_key_exists("body", $announcement)) { ?>
+									<? foreach ($announcement['body'] as $b) { ?>
+										<div><?= $b ?></div>
+									<? } ?>
+								<? } ?>
+									
+								<? if ($announcement['linkUrl']) { ?>
+									<div class="text-end mt-3"><a href="<?= $announcement['linkUrl'] ?>" class="link-dark" <?= !!$announcement['linkTarget'] ? 'target="' . $announcement['linkTarget'] . '"' : '' ?>><?= $announcement['linkText'] ?></a></div>
+								<? } ?>
+						
 							</div>
 						</div>
-					</div>
-					<div class="d-flex gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-calendar-days fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-							<div class="fs-4 fw-bold">Practice Schedule for 2025-2026</div>
-							<div>
-								<div class="">Need the practice and competition schedule for the year?</div>
-								<div class="text-end mt-3"><a href="/2025-2026/practice_schedule_25-26.pdf" target="_new" class="link-dark">Download it right here</a>!</div>
-							</div>
-						</div>
-					</div>
-					<div class="d-none gap-3 mt-4 fs-5">
-						<div><i class="fa-duotone fa-heart fa-5x text-black-50 fa-fw"></i></div>
-						<div class="w-100">
-							<div class="fs-4 fw-bold">Thanks for a great season!</div>
-							<div>
-								<div class="">Our 2024-2025 "Into the Deep" season has officially drawn to close. If we plan any post-season activities, we'll let you know through this page, our Facebook page, and the DCS app.</div>
-								<div class="d-none text-end  mt-3"><a href="/schedule/schedule_24-25.pdf" target="_new" class="link-dark">Download it right here</a>!</div>
-							</div>
-						</div>
-					</div>
+					<? } ?>
 
 				</div>
 			</div>
@@ -143,26 +212,29 @@
 						<i class="fa-duotone fa-calendar-star fa-3x text-secondary"></i>
 					</h5>
 					<div class="d-flex gap-3 mt-4">
-						<div><i class="fa-duotone fa-shovel fa-3x text-secondary fa-fw"></i></div>
+						<div><i class="fa-duotone <?= $seasonInformation['icon'] ?> fa-3x text-secondary fa-fw"></i></div>
 						<div>
-							<div class="fw-bold"><a href="/2025-2026">DECODE</a></div>
-							<div class="small text-secondary">The game for the 25-26 season is "DECODE". Learn more about this year's challenge and how we're meeting it!</div>
-							<div class="small text-secondary mt-2">Our first competition will be Saturday November 1, 2025 at East Kentwood High School, Freshman Campus. <a href="/2025-2026/events/kentwood">Learn more and see results.</a></div>
+							<div class="fw-bold"><a href="<?= $seasonInformation['url'] ?>"><?= $seasonInformation['name'] ?></a></div>
+							<? foreach ($seasonInformation['body'] as $b) { ?>
+								<div class="small text-secondary mb-2"><?= $b ?></div>
+							<? } ?>
 						</div>
 					</div>
-					<div xclass="d-none" class="d-flex gap-3 mt-4">
-						<div><i class="fa-duotone fa-asterisk fa-3x text-secondary fa-fw"></i></div>
-						<div>
-							<div><a xhref="/2020-2021">Highlights</a></div>
-							<div class="small text-secondary">
-								<ul>
-									<li class="d-none">Finished in 18th place in our division during our third time at the Michigan State Championship; selected as a partner for Alliance 4.</li>
-									<li class="d-none">Finished in 10th place and were part of Alliance 3 at the <a href="/2024-2025/events/fruitport">Fruitport qualification event</a> <b>and advanced to state championship!</b></li>
-									<li>Finished ninth place, part of Alliance 2, and won the Think Award at the <a href="/2025-2026/events/kentwood">Kentwood qualification event</a>. All this together has earned us a trip to the State Championship in Muskegon!</li>
-								</ul>
+					<? if (array_key_exists('highlights', $seasonInformation) && count($seasonInformation['highlights']) > 0) { ?>
+						<div class="d-flex gap-3 mt-4">
+							<div><i class="fa-duotone fa-asterisk fa-3x text-secondary fa-fw"></i></div>
+							<div>
+								<div class="fw-bold"><a xhref="/2020-2021">Highlights</a></div>
+								<div class="small text-secondary">
+									<ul>
+									<? foreach ($seasonInformation['highlights'] as $h) { ?>
+										<li><?= $h ?></li>
+									<? } ?>
+									</ul>
+								</div>
 							</div>
 						</div>
-					</div>
+					<? } ?>
 
 			
 				</div>
@@ -309,7 +381,7 @@
 							<div class="small text-secondary">This Discord server covers a lot of topics in the world of FTC.</div>
 						</div>
 					</div>
-					<div class="d-flex gap-3 mt-4">
+					<div class="d-none gap-3 mt-4">
 						<div><i class="fa-duotone fa-lightbulb-on fa-3x text-secondary fa-fw"></i></div>
 						<div>
 							<div><a href="https://ftctutorials.com/en/" target="_blank">FTC Tutorials</a></div>

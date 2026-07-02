@@ -17,6 +17,39 @@ export class DomElement {
 		this.listeners = new Map()
 	}
 	
+	static exists(qs) {
+		return document.querySelector(qs) !== null;
+	}
+	
+	
+	static id(s) {
+		return DomElement.from(`[id="${s}"]`);
+	}
+	
+	static from(el) {
+		if (el.constructor.name == "DomElement") {
+			return el;
+		} else {
+			return new DomElement(el);
+		}
+	}
+	
+	static img(url) {
+		return DomElement.create('img').setAttribute('src', url);
+	}
+	
+	static i(classes = []) {
+		if (arguments.length > 1) {
+			classes = [...arguments]
+		} else if (!Array.isArray(classes)) {
+			classes = [classes]
+		}
+	
+		return DomElement.create('i').addClass(classes);
+	}
+
+
+	
 	static all(s) {
 		return Array.from(document.querySelectorAll(s)).map(x => new DomElement(x))
 	}
@@ -125,6 +158,16 @@ export class DomElement {
 
 	}
 
+	prepend(newEl) {
+		if (arguments.length > 1) {
+			newEl = [...arguments]
+		} else if (!Array.isArray(newEl)) {
+			newEl = [newEl]
+		}
+		newEl.forEach((el) => this.parent().el.insertBefore(el.el, this.el.previousSibling));
+	
+	}
+
 	insertBefore(newEl, referenceEl) {
 		this.el.insertBefore(newEl.el, referenceEl.el);
 	}
@@ -161,27 +204,41 @@ export class DomElement {
 		this.el.classList.add("d-none")
 		return this			
 	}
+	toggle(showClass = "d-flex") {
+		if (this.el.classList.contains('d-none')) {
+			this.el.classList.remove('d-none');
+			this.el.classList.add(showClass);
+		} else {
+			this.el.classList.remove(showClass);
+			this.el.classList.add('d-none');
+		}
+	}
 	
 	get classList() {
 		return this.el.classList
 	}
 	
 	setAttribute(key, val) {
-		let args
-		if (arguments.length > 2) {
+		let args;
+		if ((arguments.length > 2) || (Array.from(arguments).every(x => Array.isArray(x)))) {
 			args = [...arguments]
 		} else {
 			args = [[key,val]]
 		}
-		args.forEach(([k,v]) => this.el?.setAttribute(k, v))
-		return this
+		args.forEach(([k,v]) => this.el?.setAttribute(k, v));
+		return this;
 	}
 	
 	setStyle(styles, value = null) {
-		if (!Array.isArray(styles)) {
-			styles = [[styles, value]];
+		if ((typeof styles == 'string') && styles.includes(':')) {
+			this.el.style = styles;
+		} else {
+			
+			if (!Array.isArray(styles)) {
+				styles = [[styles, value]];
+			}
+			styles.forEach(([k, v]) => this.el.style[k] = v);
 		}
-		styles.forEach(([k, v]) => this.el.style[k] = v);
 		return this;
 	}
 	
@@ -190,15 +247,28 @@ export class DomElement {
 	}
 	
 	addClass(c) {
+		// if (arguments.length > 1) {
+		// 	c = [...arguments];
+		// } else if (/ /.test(c)) {
+		// 	c = c.split(" ");
+		// } else if (!Array.isArray(c)) {
+		// 	c = [c];
+		// }
+		// c.forEach(x => hasText(x) && this.el.classList.add(x))
+		// return this
+		
 		if (arguments.length > 1) {
-			c = [...arguments];
-		} else if (/ /.test(c)) {
+			c = [...arguments]
+		} else if (typeof c == 'string') {
 			c = c.split(" ");
 		} else if (!Array.isArray(c)) {
-			c = [c];
+			c = [c]
+		} else if (!!Array.isArray(c) && c.length == 1 && (typeof c[0] == 'string')) {
+			c = c[0].split(" ");
 		}
-		c.forEach(x => hasText(x) && this.el.classList.add(x))
+		c.flat().forEach(x => this.el.classList.add(x))
 		return this
+	
 	}
 	
 	removeClass(c) {
@@ -250,6 +320,32 @@ export class DomElement {
 		return this
 	}
 	
+	onChange(f, name) {
+		// if (!!name) console.log(name);
+		this.addEventListener('change', f, name)
+		return this
+	}
+
+	onInput(f, name) {
+		// if (!!name) console.log(name);
+		this.addEventListener('input', f, name)
+		return this
+	}
+	
+	onMouseOver(f, name) {
+		// if (!!name) console.log(name);
+		this.addEventListener('mouseover', f, name)
+		return this
+	}
+	
+	onMouseOut(f, name) {
+		// if (!!name) console.log(name);
+		this.addEventListener('mouseout', f, name)
+		return this
+	}
+
+
+	
 	doClick() {
 		this.el.click()
 		return this
@@ -285,7 +381,7 @@ function extend(target, source, fields = []) {// eslint-disable-line no-unused-v
 	})
 }
 
-function partition(arr, f) {
+export function partition(arr, f) {
 	let result = {}
 	arr.forEach(x => {
 		let value = f(x)
@@ -337,7 +433,7 @@ export function div(txt) { // eslint-disable-line no-unused-vars
 	return dEl;
 }
 
-export function a(text, href = null, onclick = null) { // eslint-disable-line no-unused-vars
+export function a(text = "", href = null, onclick = null) { // eslint-disable-line no-unused-vars
 	let aEl = DomElement.create('a').setValue(text);
 	if (!!href) {
 		aEl = aEl.setAttribute("href", href);
@@ -357,6 +453,12 @@ export function span(t = null) { // eslint-disable-line no-unused-vars
 	return sEl;
 }
 
+export function img(url) {
+	return DomElement.img(url);
+}
+
+
+
 export function ul() { // eslint-disable-line no-unused-vars
 	return DomElement.create('ul')
 }
@@ -366,9 +468,7 @@ export function li() { // eslint-disable-line no-unused-vars
 }
 
 export function i(classes = '') {
-	let iEl = DomElement.create('i');
-	iEl.addClass(classes);
-	return iEl;
+	return DomElement.i(classes);
 }
 
 export function button(classes = '') {
@@ -377,7 +477,7 @@ export function button(classes = '') {
 	return b;
 }
 
-function debounce(func, wait, immediate) {  // eslint-disable-line no-unused-vars
+export function debounce(func, wait, immediate) {  // eslint-disable-line no-unused-vars
 	var timeout;
 	
 	return function executedFunction() {
@@ -411,8 +511,41 @@ export function sortObjectArray(arr, key, reverse = false) {
 	return arr
 		.sort((a, b) => {
 			try {
-				const aValue = typeof (a)[key] == "string" ? (a)[key].toLowerCase() : (a)[key];
-				const bValue = typeof (b)[key] == "string" ? (b)[key].toLowerCase() : (b)[key];
+				let aValue, bValue;
+
+				switch (typeof key) {
+					case "string":
+						if (typeof a[key] == "string") {
+							aValue = a[key].toLowerCase();	
+						} else {
+							aValue = a[key];	
+						}
+						break;
+					case "function":
+						aValue = key(a);
+						break;
+						
+					default:
+						aValue = "";
+						console.warning("uncertain of key sorting key type");
+				}
+				switch (typeof key) {
+					case "string":
+						if (typeof b[key] == "string") {
+							bValue = b[key].toLowerCase();	
+						} else {
+							bValue = b[key];	
+						}
+						break;
+					case "function":
+						bValue = key(b);
+						break;
+						
+					default:
+						bValue = "";
+						console.warning("uncertain of key sorting key type");
+				}
+
 				// @ts-ignore
 				if (aValue < bValue) return sortOrder * -1;
 				// @ts-ignore
