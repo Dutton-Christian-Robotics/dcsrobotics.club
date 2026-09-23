@@ -132,8 +132,9 @@ export class DomElement {
 	}
 	
 	eraseContents() {
-		this.value = ""
-		return this
+		this.value = "";
+		this.el.innerHTML = null;
+		return this;
 	}
 	
 	qs(s) {
@@ -256,6 +257,10 @@ export class DomElement {
 		// }
 		// c.forEach(x => hasText(x) && this.el.classList.add(x))
 		// return this
+		
+		if (!c) {
+			return this;
+		}
 		
 		if (arguments.length > 1) {
 			c = [...arguments]
@@ -453,6 +458,14 @@ export function span(t = null) { // eslint-disable-line no-unused-vars
 	return sEl;
 }
 
+export function label(t = null) { // eslint-disable-line no-unused-vars
+	let sEl = DomElement.create('label');
+	if (!!t) {
+		sEl.setValue(t);
+	}
+	return sEl;
+}
+
 export function img(url) {
 	return DomElement.img(url);
 }
@@ -576,4 +589,8 @@ export function toOrdinal(n) {
 	} else {
 		return `${n}th`;
 	}
+}
+
+export function objectArrayToMap(arr, key = "id") {
+	return Object.fromEntries(arr.map((x) => ([x[key], x])));
 }

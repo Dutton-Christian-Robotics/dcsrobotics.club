@@ -6,7 +6,7 @@
 		"years" => "2026-2027",
 		"gameName" => "BIOBUZZ",
 		"logoImageUrl" => "/images/first_canopy_ftc_biobuzz_logo_vertical_rgb_fullcolor.png",
-		"fieldImageUrl" => "/images/unknown_field.png",
+		"fieldImageUrl" => "/images/biobuzz_field.jpg",
 		// "additionalFieldInfo" => [
 		// 	array(
 		// 		"url" => "/images/decode_field_detailed.jpg",
@@ -88,17 +88,17 @@
 		array(
 			"icon" => "fa-circle-play",
 			"title" => "Description of the Game",
-			"xurl" => "https://www.youtube.com/watch?v=LCqWA6gSCXA",
-			"xdescription" => "This video gives an overview of how the season's game is played.",
-			"description" => "More information about this year's game will be available after September 12, 2026."
+			"url" => "https://youtu.be/sUH3z5a5S9I",
+			"description" => "This video gives an overview of how the season's game is played.",
+			"xdescription" => "More information about this year's game will be available after September 12, 2026."
 		),
-/*		
 		array(
 			"icon" => "fa-book",
 			"title" => "Competition Manual",
 			"url" => "https://ftc-resources.firstinspires.org/ftc/game/manual",
-			"description" => "This manual describes the general setup and play of the DECODE game."
+			"description" => "This manual describes the general setup and play of the BIOBUZZ game."
 		),
+/*		
 		array(
 			"icon" => "fa-hundred-points",
 			"title" => "Scoring Summary",
@@ -111,7 +111,7 @@
 			"title" => "Detailed Field Diagram",
 			"url" => "/images/decode_field_detailed.jpg",
 			"target" => "_blank",
-			"description" => "A more detailed image of  what is where on the field."
+			"description" => "A more detailed image of what is where on the field."
 		),
 		array(
 			"icon" => "fa-chart-line-up",
@@ -120,13 +120,13 @@
 			"target" => "_blank",
 			"description" => "This is a copy of the table from the Competition Manual which explains how teams advance from qualification events to higher-level events."
 		),
+*/		
 		array(
 			"icon" => "fa-messages-question",
 			"title" => "FTC Question and Answer System",
-			"url" => "https://ftc-qa.firstinspires.org",
-			"description" => "This board is considered the official place to get answers to questions about the rules, gameplay, or strategy."
+			"xurl" => "https://ftc-qa.firstinspires.org",
+			"description" => "This board is considered the official place to get answers to questions about the rules, gameplay, or strategy. The board will open several weeks after the game reveal."
 		),
-*/		
 		// array(
 		// 	"icon" => "fa-file-pdf",
 		// 	"title" => "One Page Game Description",
@@ -321,7 +321,6 @@
 				]
 			)
 		),
-*/		
 		array(
 			"title" => "Scrimmage",
 			"icon" => "fa-duotone fa-calendar-star",
@@ -330,18 +329,35 @@
 				"More details coming soon",
 			],
 		),
+*/		
 		array(
-			"title" => "First Qualifier",
+			"title" => "MI State Championship NW",
 			"icon" => "fa-duotone fa-calendar-star",
-			"when" => "Saturday in early November",
+			"when" => "December 11-12, 2026",
 			"points" => [
 				"More details coming soon",
 			],
 		),
 		array(
-			"title" => "Second Qualifier",
+			"title" => "GVSU League Tournament",
 			"icon" => "fa-duotone fa-calendar-star",
-			"when" => "Saturday in November or December",
+			"when" => "December 4-5, 2026",
+			"points" => [
+				"More details coming soon",
+			],
+		),
+		array(
+			"title" => "Frutport Qualifier",
+			"icon" => "fa-duotone fa-calendar-star",
+			"when" => "November 20-21, 2026",
+			"points" => [
+				"More details coming soon",
+			],
+		),
+		array(
+			"title" => "Kentwood Qualifier",
+			"icon" => "fa-duotone fa-calendar-star",
+			"when" => "November 13-14, 2026",
 			"points" => [
 				"More details coming soon",
 			],
@@ -452,15 +468,15 @@
 					"role" => "Coach"
 				),
 				array(
-					"name" => "Whit",
+					"name" => "Sam",
 					"role" => "8th Grade"
 				),
 				array(
-					"name" => "Colin VE",
-					"role" => "7th Grade"
+					"name" => "Colin",
+					"role" => "8th Grade"
 				),
 				array(
-					"name" => "Kenny Z",
+					"name" => "Royce",
 					"role" => "8th Grade"
 				),
 			]
@@ -544,10 +560,6 @@
 					"role" => "7th Grade"
 				),
 				array(
-					"name" => "Colin VE",
-					"role" => "7th Grade (backup)"
-				),
-				array(
 					"name" => "Ashlee VK",
 					"role" => "7th Grade"
 				),
@@ -607,6 +619,14 @@
 					"name" => "Mike Faber",
 					"role" => "Coach"
 				),
+				array(
+					"name" => "Rachel Clover",
+					"role" => "Mentor"
+				),
+				array(
+					"name" => "Kate DeVries",
+					"role" => "Mentor"
+				),
 			]
 		)
 
@@ -623,7 +643,7 @@
 	<body>
 		<?php include "{$_SERVER['DOCUMENT_ROOT']}/includes/navbar.php"; ?>
 
-		<div class="position-relative h-20rem">
+		<div id="page-header">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
 				<h2>DCS Defender Robotics #15815</h2>
@@ -751,9 +771,8 @@
 			<h5 class="w-auto text-headline fw-normal fs-2 text-white fw-normal text-align-center d-inline-block text-shadow-1"><a name="game">Meet the Game</a></h5>
 		
 			<div class="d-flex gap-3 mt-3 flex-column flex-md-row align-items-md-start justify-content-md-center">
-				<div class="d-flex flex-basis-sm-40rem p-2 flex-column bg-white align-items-center rounded">
+				<div class="d-flex flex-basis-sm-60ch p-2 flex-column bg-white align-items-center rounded">
 					<img src="<?= $seasonInfo['logoImageUrl'] ?> " class="" style="padding-top:0.5rem;max-height:8rem;width:auto;aspect-ratio:inherit;"/>
-					<img src="/images/unknown_field.png" class="w-100 d-none"/>
 					<img src="<?= $seasonInfo['fieldImageUrl'] ?>" class="w-100"/>
 					<? if ($seasonInfo['additionalFieldInfo']) {
 						foreach ($seasonInfo['additionalFieldInfo'] as $i) { ?>
@@ -761,7 +780,7 @@
 						<? }
 					} ?>
 				</div>
-				<div xclass="d-none" class="card flex-basis-auto flex-basis-sm-40rem">
+				<div xclass="d-none" class="card flex-basis-auto flex-basis-sm-60ch">
 					<div class="card-body p-4">
 						
 						<h3 class="card-title fw-bold"><?= $seasonInfo['years'] ?> Season Resources</h3>

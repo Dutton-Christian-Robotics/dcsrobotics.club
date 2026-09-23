@@ -367,7 +367,7 @@ export const people = [
 			{
 				role: "Mentor",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -379,6 +379,18 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
+				end: "?"
+			},
+		]
+	},
+	{
+		lastName: "DeVries",
+		firstName: "Kate",
+		family: "cdv",
+		roles: [
+			{
+				role: "Mentor",
+				start: "2026",
 				end: "?"
 			},
 		]
@@ -412,6 +424,17 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
+				end: "?"
+			},
+		]
+	},
+	{
+		lastName: "Clover",
+		firstName: "Rachel",
+		roles: [
+			{
+				role: "Mentor",
+				start: "2026",
 				end: "?"
 			},
 		]

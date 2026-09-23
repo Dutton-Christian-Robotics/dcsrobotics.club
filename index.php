@@ -47,26 +47,37 @@
 		// 	"linkText" => "Sign-up for robotics apparel",
 		// 	"linkTarget" => "new"
 		// ),
+		// array(
+		// 	"title" => "Interested in Robotics?",
+		// 	"icon" => "fa-pen-field",
+		// 	"body" => [
+		// 		//'If your student might be interested in joining the middle school robotics team, please join us for a mandatory parents\' meeting September 2, from 7pm to 8pm in the Music Room.'
+		// 		"Have a student interested in robotics?"
+		// 	],
+		// 	"linkUrl" => "https://docs.google.com/document/d/1JiMgtDT-7B_qOsd0K6962Qv7utclDapGXxprZa5uGl8/edit?tab=t.0",
+		// 	"linkText" => "Sign-up a student now!",
+		// 	"linkTarget" => "new"
+		// ),
 		array(
-			"title" => "Interested in Robotics?",
-			"icon" => "fa-pen-field",
-			"body" => [
-				'It might still be summer, but we\'re already thinking about the exciting new season ahead. If your student might be interested in joining the team, please complete this sign-up form and join us for a mandatory parents\' meeting September 1, from 7pm to 8pm.'
-			],
-			"linkUrl" => "https://docs.google.com/document/d/1JiMgtDT-7B_qOsd0K6962Qv7utclDapGXxprZa5uGl8/edit?tab=t.0",
-			"linkText" => "Sign-up Now",
-			"linkTarget" => "new"
-		),
-		array(
-			"title" => "BIOBUZZ is Coming!",
+			"title" => "BIOBUZZ is here!",
 			"icon" => "fa-bullhorn",
-			// "body" => [
-			// 	'It might still be summer, but we\'re already thinking about the exciting new season ahead. If your student might be interested in joining the team, please complete this sign-up form and join us for a mandatory parents\' meeting September 1, from 7pm to 8pm.'
-			// ],
-			"linkUrl" => "/images/promo_flyer_2627.png",
-			"linkText" => "See the Promo Flyer",
+			"body" => [
+				"This season's game reveal took place on Saturday September 12, 2026 at 12:00pm. This link takes you directly to the YouTube reveal video."
+			],
+			"linkUrl" => "https://www.youtube.com/watch?v=gO98TkgY0kI",
+			"linkText" => "Watch the reveal!",
 			"linkTarget" => "new"
 		),
+		// array(
+		// 	"title" => "BIOBUZZ is Coming!",
+		// 	"icon" => "fa-bullhorn",
+		// 	"body" => [
+		// 		'It might still be summer, but we\'re already thinking about the exciting new season ahead. If your student might be interested in joining the team, please complete this sign-up form and join us for a mandatory parents\' meeting September 1, from 7pm to 8pm.'
+		// 	],
+		// 	"linkUrl" => "/images/promo_flyer_2627.png",
+		// 	"linkText" => "See the Promo Flyer",
+		// 	"linkTarget" => "new"
+		// ),
 		// array(
 		// 	"title" => "Register Your Team Member",
 		// 	"icon" => "fa-pen-field",
@@ -112,7 +123,7 @@
 		"url" => "/2026-2027",
 		"icon" => "fa-bee",
 		"body" => [
-			'The game for the 26-27 season is named "BIOBUZZ". Details of the game will be released on September 12, 2026.'
+			'The game for the 26-27 season is named "BIOBUZZ" and involves placing pollen and nectar into flowers and bee hives.'
 		],
 		// "highlights" => [
 			// 'Finished in 18th place in our division during our third time at the Michigan State Championship; selected as a partner for Alliance 4.',
@@ -132,7 +143,7 @@
 	</head>
 	<body>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/navbar.php"; ?>
-		<div class="position-relative h-20rem">
+		<div id="page-header">
 			<div id="front-img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
 				<h1 class="display-3 mb-0 pb-0 text-shadow-3">Dutton Christian Defender Robotics</h1>

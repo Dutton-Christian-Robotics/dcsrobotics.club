@@ -588,7 +588,7 @@
 	<body>
 		<?php include "{$_SERVER['DOCUMENT_ROOT']}/includes/navbar.php"; ?>
 
-		<div class="position-relative h-20rem">
+		<div id="page-header">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
 				<h2>DCS Defender Robotics #15815</h2>

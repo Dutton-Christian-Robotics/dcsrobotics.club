@@ -41,10 +41,10 @@
 					"url" => "https://developer.android.com/studio"
 				),
 				array(
-					"title" => "CompileJava's Online Java IDE",
+					"title" => "Online Java",
 					"icon" => "fa-mug-hot",
 					"description" => "This simple site allows you to quickly run basic Java code.",
-					"url" => "https://www.compilejava.net"
+					"url" => "https://www.online-java.com"
 				),
 				array(
 					"icon" => "fa-box",
@@ -103,8 +103,9 @@
 				array(
 					"icon" => "fa-box",
 					"title" => "FtcRobotController repository",
-					"url" => "https://github.com/FIRST-Tech-Challenge/FtcRobotController",
-					"description" => "This repository contains the code for the FTC Robot Controller app. Version 10 is the official version for DECODE in 2025-2026."
+					"xurl" => "https://github.com/FIRST-Tech-Challenge/FtcRobotController",
+					// "description" => "This repository contains the code for the FTC Robot Controller app. Version 10 is the official version for DECODE in 2025-2026."
+					"description" => "This repository contains the code for the FTC Robot Controller app."
 				),
 
 			]	
@@ -222,7 +223,7 @@
 			"items" => [
 				array(
 					"icon" => "fa-cannon",
-					"title" => "Programming a DECODE shooter",
+					"title" => "Programming a shooter",
 					"url" => "https://medium.com/@vikramaditya.nishant/programming-a-decode-shooter-4ab114dac01f",
 					"description" => "A good discussion of the physics and math involved in optimizing a shooting system."
 				),
@@ -281,7 +282,7 @@
 	<body>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/navbar.php"; ?>
 
-		<div class="position-relative h-20rem">
+		<div id="page-header">
 			<div class="img-header"></div>
 			<div class="position-absolute start-0 end-0 text-white text-center" style="bottom:1rem;">
 				<h2>DCS Defender Robotics #15815</h2>
@@ -289,11 +290,11 @@
 			</div>
 		</div>
 		
-		<div class="d-flex mt-5 gap-3 flex-column flex-md-row align-items-md-start justify-content-md-center flex-wrap pb-3">
+		<div class="d-flex mt-lg-5 gap-4 flex-column flex-md-row align-items-start align-items-md-stretch justify-content-start justify-content-md-center flex-wrap p-3">
 			<? foreach ($cards as $c) { ?>
-				<div class="card flex-basis-auto flex-basis-sm-40rem m-3 m-md-0">
+				<div class="card card-standard">
 					<div class="card-body p-lg-4">
-						<h3 class="card-title pt-3 d-flex align-items-center fw-bold <?= $c['icon'] ? "justify-content-between" : "" ?>">
+						<h3 class="card-title ps-2 pt-3 d-flex align-items-center fw-bold <?= $c['icon'] ? "justify-content-between" : "" ?>">
 							<span><?= $c['title'] ?></span>
 							<? if ($c['icon']) { ?>
 								<i class="<?= $c['icon'] ?> fa-2xl"></i>
