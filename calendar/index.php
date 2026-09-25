@@ -246,6 +246,13 @@ include "{$_SERVER['DOCUMENT_ROOT']}/history/seasons.php";
 								div(endDateAsText),
 								div(endExtraAsText),
 							),
+							(!!e.location
+								? div().addClass('mt-2 d-flex align-items-baseline gap-2').append(
+									label("Where:"),
+									div(e.location)
+								)
+								: null
+							),
 							(!!e.description && Array.isArray(e.description) && e.description.length > 0
 								? div().addClass('description').append(
 									e.description.map((p) => div(p))

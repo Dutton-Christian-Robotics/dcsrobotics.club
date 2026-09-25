@@ -604,12 +604,17 @@ x-div#front-img-header {
 	padding: 1rem;
 	background: rgba(0, 0, 0, .08);
 	border-radius: 0.65rem;
+	transition: 0.15s linear all;
 }
 
-#calendar > div.today {
-	/* border: 3px solid var(--bs-warning);	 */
-	background: var(--bs-warning);	
+#calendar > div:not(.header):has(> .event):hover {
+	scale: 1.12;
+	box-shadow: 0 0 2rem rgba(0, 0, 0, .5);
+	border: 1px solid rgba(0, 0, 0, .5);
+	background: hsl(from var(--dcs-blue) h s 60);
 }
+
+
 
 #calendar > div:not(.header) {
 	aspect-ratio: 3 / 2;
@@ -633,6 +638,14 @@ x-div#front-img-header {
 	margin-bottom: 0;
 }
 
+#calendar > div.today {
+	/* border: 3px solid var(--bs-warning);	 */
+	background: var(--bs-warning) !important;
+
+	.day-number span {	
+		color: var(--bs-dark) !important;
+	}
+}
 
 #calendar > div.off-month {
 	background: rgba(255, 255, 255, 0);
@@ -713,7 +726,7 @@ dialog:open {
 	
 	background: white;
 	border-radius: 0.75rem;
-	margin-top: 15rem;
+	margin-top: clamp(2rem, 5dvh, 15rem);
 	padding: 3rem;
 	min-width: 30ch;
 	font-size: 1.5rem;
@@ -729,6 +742,7 @@ dialog:open {
 	animation-name: dialogEnter;
 	animation-timing-function: ease-out;
 	width: min(55ch, calc(100vw - 2rem));
+	max-height: calc(100dvh - 6rem);
 	
 	
 	.info {
@@ -761,6 +775,8 @@ dialog:open {
 	
 	.description {
 		margin-top: 1.5rem;
+		overflow-y: auto;
+		max-height: calc(100dvh - 25rem);
 	}
 	
 	.links {
@@ -864,7 +880,7 @@ dialog:has(.icon > i) {
 	}
 	
 	dialog:open {
-		margin-top: 3rem;
+		margin-top: 2rem;
 		font-size: 1.2rem !important;
 		padding: 2rem;
 	}

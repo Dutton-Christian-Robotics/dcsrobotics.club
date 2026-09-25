@@ -34,8 +34,27 @@ export const events = [
 	{
 		name: "Caledonia Harvest Festival",
 		start: "2026-09-26T10:00",
-		end: "2026-09-26T13:00",
-		icon: "fa-wheat"
+		end: "2026-09-26T14:00",
+		icon: "fa-wheat",
+		location: "The Caledonia Community Green",
+		description: [
+			`<div style="font-size: 1rem;"><p>Our team will host a booth at the Caledonia Harvest Festival on Saturday, Sept 26. We will have our PIT display set-up, our robot to demo, a STEM activity for kids, and candy to hand out. Team members can sign up for one of two "shifts":</p>
+			<ul>
+			<li>Set-Up Crew: 9:00am to 11:45am</li>
+			<li>Clean-Up Crew: 11:30am to 2:30pm</li>
+			</ul>
+			<p>WHERE: The Caledonia Community Green, in front of the Caledonia Township Branch Library at 92nd Avenue and Dobber-Wenger. We will be BOOTH 31 located toward the South exit.</p></div>`
+		]
+	},
+	{
+		name: "Metal4Metal",
+		start: "2026-10-02T07:30",
+		end: "2026-10-02T08:00",
+		icon: "fa-recycle",
+		location: "North Campus",
+		description: [
+			"Support your DCS Robotics team by donating your pop cans and bottles! We'll turn them into cash to help pay for robot parts, practice materials, and competition fees. You can donate at any time, but special collections will happen at morning drop off on Friday, October 2 at the north campus. Team members will be at the curb ready to help unload!"
+		]
 	},
 	{
 		name: "Encounter Church Trunk or Treat",
