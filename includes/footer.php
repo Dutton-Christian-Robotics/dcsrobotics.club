@@ -8,10 +8,13 @@
 	</div>
 	<div class="d-flex flex-row gap-3 align-items-center">
 		<div class="d-flex align-items-center justify-content-between">
-			<a href="https://www.youtube.com/channel/UChk52W2lEUKainhaKiaP8ew" target="_blank"><i class="fa-brands fa-youtube fa-7x text-white"></i></a>
+			<a href="https://www.youtube.com/channel/UChk52W2lEUKainhaKiaP8ew" target="_blank"><i class="fa-brands fa-square-youtube fa-7x text-white"></i></a>
 		</div>
 		<div class="d-flex align-items-center justify-content-between">
-			<a href="https://www.facebook.com/groups/765245077170799" target="_blank"><i class="fa-brands fa-facebook-square fa-7x text-white"></i></a>
+			<a href="https://www.facebook.com/groups/765245077170799" target="_blank"><i class="fa-brands fa-square-facebook fa-7x text-white"></i></a>
+		</div>
+		<div class="d-flex align-items-center justify-content-between">
+			<a href="https://www.instagram.com/dcs_defenderrobotics?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" target="_blank"><i class="fa-brands fa-square-instagram fa-7x text-white"></i></a>
 		</div>
 	</div>
 </div>
