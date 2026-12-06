@@ -2,10 +2,13 @@ let rankings = null;
 let toaEventKey = null;
 let ftcEventKey = null;
 let ftcSeason = null;
+let thisEvent;
 const matchesEl = el('#matches');
-import { DomElement, el, div, p, button, i, ul, li, a, span, h, capitalize, toOrdinal } from "/includes/library.js";
-import { FtcScoutApi, FtcTeam, DcsApi } from "/includes/api_library.js";
+import { DomElement, el, div, p, button, i, ul, li, a, span, h, capitalize, toOrdinal, dialog, header, sortObjectArray } from "/includes/library.js";
+import { FtcScoutApi, FtcTeam, DcsApi, LocalFtcEventApi, FtcEvent } from "/includes/api_library.js";
+import { showTeamDetailsDialog } from "/includes/team_details.js";
 
+window.allEvents = new Map();
 
 
 function rankForTeam(n) {
@@ -25,22 +28,28 @@ function teamEntryForMatch(t) {
 			span(t.teamNumber).addClass(`badge fs-6 ${badgeClass}`).setStyle('width: 4.5rem;'),
 			div().addClass('d-flex flex-column').append(
 				div().append(
-					a('', `https://ftc-events.firstinspires.org/${ftcSeason}/team/${t.teamNumber}`)
+					a('', `javascript:void(0);`)
+					// a('', `https://ftc-events.firstinspires.org/${ftcSeason}/team/${t.teamNumber}`)
 						.addClass('link-dark link-underline-opacity-0 link-underline-opacity-100-hover link-underline-dark fs-6')
-						.setAttribute('target', '_blank')
+						// .setAttribute('target', '_blank')
 						.setValue(
 							`<span class="t${t.teamNumber}-name">?</span>`
 						)
+						.onClick(() => {
+							showTeamDetailsDialog(t, thisEvent, ftcSeason);
+						})
 				),
-				div("?").addClass(`text-black-50 small t${t.teamNumber}-city`)
+				div("?").addClass(`text-black-25 small t${t.teamNumber}-city`)
 			)
 		)
 	// )
 
 }
 
+
+
 export async function loadData(eventKey, highlights = {}, links = null, videos = {}) {
-	const api = new DcsApi({seasonCode: links.ftcSeason});
+	const api = new FtcScoutApi({seasonCode: links.ftcSeason});
 
 	toaEventKey = eventKey;
 	if (!!links && !!links.ftcEventKey) {
@@ -74,10 +83,9 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 	const eventSummaryBody = div().addClass('card-body p-lg-4').append(
 		highlightsEl
 	);
-	
-	
-	const pageContent = div().addClass('d-flex p-4 gap-3 flex-column flex-md-row align-items-md-start justify-content-md-center flex-wrap').append(
-		div().addClass('card bg-warning flex-basis-auto flex-basis-sm-30rem m-3 m-md-0 rounded-4 overflow-hidden').append(
+		
+	const pageContent = div().addClass('d-flex p-0 p-md-4 gap-3 mt-2 gap-md-3 flex-column flex-md-row align-items-md-start justify-content-md-center flex-wrap').append(
+		div().addClass('card bg-warning flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 overflow-hidden').setId('summary-card').append(
 			div().addClass('card-header py-3 bg-black-10 d-flex flex-column align-items-center').append(
 				h(3, 'Event Summary').addClass('card-title fw-bold text-center p-0 m-0 text-warning-emphasis'),
 				div().addClass('next-match text-black-50 mt-2 small')
@@ -149,24 +157,21 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 	}
 	
 	
-	const event = await api.loadEvent(links.ftcEventKey);
-	// console.debug(event);
+	thisEvent = await api.loadEvent(links.ftcEventKey);
+	window.allEvents.set(links.ftcEventKey, thisEvent);
+	// console.debug(thisEvent);
 	
-	const teamMatches = event.matchesForTeam("15815");
+	const teamMatches = thisEvent.matchesForTeam("15815");
 	const nextMatchEl = new DomElement('.next-match');
-	if (event.hasNextMatch()) {
-		nextMatchEl.value = `Next Match: ${event.nextMatch().matchName()}`;
+	if (thisEvent.hasNextMatch()) {
+		nextMatchEl.value = `Next Match: ${thisEvent.nextMatch().matchName()}`;
 	} else {
 		nextMatchEl.remove();
 	}
 	
 	
-	
-	
-	// event.teamsByRank().forEach((t) => console.debug(t.teamNumber, t.eventRank()))
-	
 	const loadingHighlights = el('#loading-highlights');
-	if (!event.hasStarted) {
+	if (!thisEvent.hasStarted) {
 		loadingHighlights.appendAfter(
 			div().addClass('d-flex gap-3 align-items-center').append(
 				div().append(i('fa-duotone fa-hourglass-clock fa-3x text-black-50 fa-fw')),
@@ -190,69 +195,142 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 		}
 		loadingMatches.hide();
 		loadingHighlights.hide();
-
+		showTeamsList(thisEvent);
+		loadTeamData();
 		return;
 	}
 	
-	const eventRankings = div().addClass('card text-bg-dark flex-basis-auto flex-basis-sm-30rem m-3 m-md-0 rounded-4 overflow-hidden').append(
-		div().addClass('card-header py-3 bg-white-10').append(
-			h(3, 'Qualification Rankings').addClass('card-title fw-bold text-center p-0 m-0 text-warning'),
+	function showTeamsList() {
+		const summaryCard = el('#summary-card');
+		const teams = Array.from(thisEvent.teams.values());
+		summaryCard.appendAfter(
+			div().setId('teams-list').addClass('card flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 overflow-hidden').append(
+				div().addClass('card-header py-3 bg-black-10 d-flex flex-column align-items-center').append(
+					h(3, 'Event Participants').addClass('card-title fw-bold text-center p-0 m-0')
+				),
+				div().addClass('card-body alternate-rows').append(
+					...teams.map((t) => 
+						div().addClass(`align-items-stretch d-contents`).append(
+							div().append(
+								span(t.teamNumber).addClass('badge text-bg-dark')
+							),
+							span().addClass(`t${t.teamNumber}-name`),
+							// span(`(${t.stats.rankingPoints})`)
+						).onClick(() => showTeamDetailsDialog(t, thisEvent, ftcSeason))
+					)
+				)
+			)
+		)
+		
+	
+	}
+	
+	function generateTeamRowForRanking(t, extraClasses = null) {
+		let d;
+		if (!/d\-/.test(extraClasses)) {
+			d = 'd-contents ';
+		} else {
+			d = '';
+		}
+		return div().addClass(`${d}align-items-stretch${!!extraClasses ? ' ' + extraClasses : ''}`).append(
+			div().append(
+				span(t.eventRank()).addClass('badge'),
+			),
+			span(t.teamNumber),
+			span().addClass(`t${t.teamNumber}-name`),
+			// span(`(${t.stats.rankingPoints})`)
+		).onClick(() => showTeamDetailsDialog(t, thisEvent, ftcSeason))
+
+	}
+	
+	function generateTeamRowForAdvancement(t, extraClasses = null) {
+		let d;
+		if (!/d\-/.test(extraClasses)) {
+			d = 'd-contents ';
+		}
+		const fullTeam = Object.fromEntries(thisEvent.teams)[t.team];
+		return div().addClass(`${d}align-items-stretch${!!extraClasses ? ' ' + extraClasses : ''}`).append(
+			div().append(
+				span(t.slot).addClass('badge text-bg-warning'),
+			),
+			span(t.team),
+			div().addClass('d-flex flex-column').append(
+				span().addClass(`t${t.team}-name`).setText(fullTeam.name ?? ""),
+				(t.status == 'ALREADY_ADVANCING'
+					? span('( already advancing )').addClass('fst-italic small text-white-50')
+					: null
+				)
+			)
+			// span(`(${t.stats.rankingPoints})`)
+		).onClick(async () => await showTeamDetailsDialog(fullTeam, thisEvent, ftcSeason));
+	
+	}
+	
+	function loadTeamData() {
+		Array.from(thisEvent.teams.values()).forEach((t) => {
+			api.getTeamData(t.teamNumber).then((results) => results.json()).then((json) => {
+				t.name = json.name;
+				t.website = json.website;
+				t.schoolName = json.schoolName;
+				t.rookieYear = json.rookieYear;
+				t.country = json.country;
+				t.state = json.state;
+				t.city = json.city;
+				Array.from(document.querySelectorAll(`.t${t.teamNumber}-name`)).forEach((x) => x.innerHTML = t.name);
+				Array.from(document.querySelectorAll(`.t${t.teamNumber}-city`)).forEach((x) => x.innerHTML = `${t.city}, ${t.state}`);
+				// console.debug(`.t${t.teamNumber}-name`);
+			});
+		});
+	}
+	
+	const eventRankings = div().setId('event-rankings').addClass('card flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 overflow-hidden').append(
+		div().addClass('card-header py-3 border-bottom').setStyle('--bs-card-cap-bg: rgba(0, 0, 0, .25); --bs-border-color: rgba(255, 255, 255, .35);').append(
+			h(3, 'Qualification Rankings').addClass('card-title fw-bold text-center p-0 m-0'),
 		),
-		(event.matchCount() == 0
+		(thisEvent.matchCount() == 0
 			? div().addClass('card-body p-lg-4').append(
 				div("Rankings will be available after matches begin.").addClass('text-center')
 			)
-			:  div().addClass('card-body p-lg-4 flex-column d-flex gap-2').append(
-				...event.teamsByRank().slice(0,10).map((t) => 
-					div().addClass('d-flex gap-2 flex-wrap align-items-center').append(
-						span(t.eventRank()).addClass('badge text-bg-warning'),
-						span(t.teamNumber),
-						span(`&ndash;`),
-						span().addClass(`t${t.teamNumber}-name`),
-						// span(`(${t.stats.rankingPoints})`)
-					)
-				),
-				div().addClass('d-flex justify-content-center eleven-plus').append(
-					a().addClass('link-warning link-opacity-25 link-opacity-100-hover').append(
+			:  div().addClass('card-body d-grid align-items-stretch alternate-rows').append(
+			// :  div().addClass('card-body p-lg-4 flex-column d-flex gap-2').append(
+				...thisEvent.teamsByRank().slice(0,10).map((t) => generateTeamRowForRanking(t)),
+
+				div().addClass('d-contents justify-content-center eleven-plus').append(
+					a().addClass('link-warning link-opacity-25 link-opacity-100-hover text-center').setStyle('grid-column: 1 / span 3;').append(
 						i('fa-solid fa-ellipsis')
-					).onClick(() => DomElement.all('.eleven-plus').forEach((x) => x.toggle()))
+					).onClick((event) => {
+						DomElement.from(event.target.closest('div')).remove();
+						DomElement.all('.eleven-plus').forEach((x) => x.toggle('d-contents'));
+					})
 				),
-				...event.teamsByRank().slice(10,20).map((t) => 
-					div().addClass('d-none gap-2 flex-wrap align-items-center eleven-plus').append(
-						span(t.eventRank()).addClass('badge text-bg-warning'),
-						span(t.teamNumber),
-						span(`&ndash;`),
-						span().addClass(`t${t.teamNumber}-name`),
-						// span(`(${t.stats.rankingPoints})`)
-					)
-				),
+
+				...thisEvent.teamsByRank().slice(10,20).map((t) => generateTeamRowForRanking(t, 'd-none eleven-plus')),
 				div().addClass('d-none justify-content-center eleven-plus twenty-one-plus').append(
-					a().addClass('link-warning link-opacity-25 link-opacity-100-hover').append(
+					a().addClass('link-warning link-opacity-25 link-opacity-100-hover text-center').setStyle('grid-column: 1 / span 3;').append(
 						i('fa-solid fa-ellipsis')
-					).onClick(() => DomElement.all('.twenty-one-plus').forEach((x) => x.toggle()))
+					).onClick(() => {
+						DomElement.from(event.target.closest('div')).remove();
+						DomElement.all('.twenty-one-plus').forEach((x) => x.toggle('d-contents'))
+					})
 				),
-				...event.teamsByRank().slice(20).map((t) => 
-					div().addClass('d-none gap-2 flex-wrap align-items-center twenty-one-plus').append(
-						span(t.eventRank()).addClass('badge text-bg-warning'),
-						span(t.teamNumber),
-						span(`&ndash;`),
-						span().addClass(`t${t.teamNumber}-name`),
-						// span(`(${t.stats.rankingPoints})`)
-					)
-				)
+				...thisEvent.teamsByRank().slice(20).map((t) => generateTeamRowForRanking(t, 'd-none twenty-one-plus'))
 			)
 		)
 	)
 	
 	// firstDiv.parent().insertAfter(pageContent, firstDiv);
-	loadingMatches.appendAfter(eventRankings);
+	loadingMatches.appendAfter(
+		eventRankings,
+		dialog("team-details")
+		
+	);
 
 	
 	
 	let currentRank;
 	if (!!teamMatches && teamMatches.length > 0) {
-		// console.debug(event.teams.get('15815'));
-		currentRank = event.rankForTeam('15815');
+		// console.debug(thisEvent.teams.get('15815'));
+		currentRank = thisEvent.rankForTeam('15815');
 	}
 	
 	let eventStart = null;
@@ -261,9 +339,7 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 	}
 	
 	if (!!teamMatches && teamMatches.length > 0) {
-		// document.querySelector("#rank").innerText = toOrdinal(teamMatches[0].rank);
-		// 
-		// document.querySelector("#rank-row").classList.remove('loading');
+
 	} else {
 		loadingHighlights.appendAfter(
 			div().addClass('d-flex gap-3 align-items-center').append(
@@ -288,13 +364,80 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 	} else {
 		loadingMatches.hide();
 	}
+	// if (!thisEvent.hasEnded && !!thisEvent.hasNextMatch() && !teamMatches.map((m) => m.id).includes(thisEvent.nextMatch().id)) {
+	if (!!thisEvent.hasNextMatch() && !teamMatches.map((m) => m.id).includes(thisEvent.nextMatch().id)) {
+		// console.debug("hi")
+		const m = thisEvent.nextMatch();
+		let partners, opponents, matchUrl;
 
-	
+		// const team = m.team('15815')[0];
+		const cardBody = div().addClass('card-body p-lg-4')
+		const matchEl = div().addClass('card next-match flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 border-3 border-success bg-success-subtle').append(cardBody);
+		const outcomeIcon = i('fa-2x fa-duotone');
+		cardBody.append(
+			header("Next Match").addClass('text-bg-success mb-3 p-2 text-center'),
+			h(3).addClass('card-title fw-bold pb-0 mb-0 d-flex justify-content-between align-items-center').append(
+				span(m.matchName()).addClass('text-dark'),
+				outcomeIcon
+			)
+		)
+		
+		
+		
+		
+		if (m.tournamentLevel == "DoubleElim") {
+			// const _ = m.match_key.match(/E(\d{1,2})\d{2}-/);
+			matchUrl = `https://ftc-events.firstinspires.org/${ftcSeason}/${ftcEventKey}/playoff/${m.series}/1`;
+
+		} else {
+			// console.debug(`https://ftc-events.firstinspires.org/${ftcSeason}/${ftcEventKey}/qualifications/`+m.matchName().replace(/\D/g, ""));
+			matchUrl = `https://ftc-events.firstinspires.org/${ftcSeason}/${ftcEventKey}/qualifications/`+m.matchName().replace(/\D/g, "");
+		}
+		
+
+		// if (m.red_score == -1) {
+		if (!m.hasBeenPlayed) {
+			if (!!m.scheduledStartTime) {
+				// console.debug(m);
+				// let scheduledTime = luxon.DateTime.fromISO(m.scheduledStartTime);//.plus({hours:5});
+				cardBody.addClass('text-secondary mb-3').append(
+					h(5, `Scheduled for ${m.scheduledStartTimeAsLuxon().toFormat('t')}`)
+				);
+				outcomeIcon.addClass('fa-question');
+						
+			
+			
+			
+			
+			}
+			// console.debug(partners, opponents);
+			cardBody.append(
+				div().addClass('mt-3').append(
+					p('Red Alliance').addClass('fw-bold fs-5 mt-4 text-dark'),
+					div().addClass('d-flex flex-column gap-2').append(
+						(m.redTeams() ?? []).map((t) => 
+							teamEntryForMatch(t)
+						)
+					),
+					p('Blue Alliance').addClass('fw-bold fs-5 mt-4 text-dark'),
+					div().addClass('d-flex flex-column gap-2').append(
+						(m.blueTeams() ?? []).map((t) => 
+							teamEntryForMatch(t)
+						)
+					)
+				)
+			);
+			pageContent.append(matchEl);
+
+		}
+	}
+
+
 	teamMatches.forEach((m) => {
 		let partners, opponents, matchUrl;
 		const team = m.team('15815')[0];
 		const cardBody = div().addClass('card-body p-lg-4')
-		const matchEl = div().addClass('card flex-basis-auto flex-basis-sm-30rem m-3 m-md-0 rounded-4 border-0').append(cardBody);
+		const matchEl = div().addClass('card flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 border-0').append(cardBody);
 			
 
 		const matchSummary = h(5)
@@ -465,50 +608,53 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 					)
 			)
 		}
-		
-		// matchEl.querySelector('.partner .team-name').innerText = partner.team.team_name_short;
-		// matchEl.querySelector('.partner .team-number').innerText = partner.team.team_number;
-		// matchEl.querySelector('.partner .team-location').innerText = partner.team.city;
-		// matchEl.querySelector(`.partner a`).setAttribute('href', 'https://ftc-events.firstinspires.org/${ftcSeason}/team/'+partner.team_key);
-		// matchEl.querySelector('.partner .rank').innerText = rankForTeam(partner.team_key);
-		// 
-		// opponents.forEach((o, i) => {
-		// 	matchEl.querySelector(`.opponent-${i+1} .team-name`).innerText = o.team.team_name_short;
-		// 	matchEl.querySelector(`.opponent-${i+1} .team-number`).innerText = o.team.team_number;
-		// 	matchEl.querySelector(`.opponent-${i+1} .team-location`).innerText = o.team.city;
-		// 	matchEl.querySelector(`.opponent-${i+1} a`).setAttribute('href', 'https://ftc-events.firstinspires.org/${ftcSeason}/team/'+o.team_key);
-		// 	matchEl.querySelector(`.opponent-${i+1} .rank`).innerText = rankForTeam(o.team_key);
-		// 	
-		// });
-		
-
-		// matchEl.classList.remove('d-none');
-		// console.debug(m.participants);
-		
+				
 		loadingMatches.hide();
 		pageContent.append(matchEl);
 		const additionalMatches = el('#additional-matches');
 		if (additionalMatches.isValid) {
 			pageContent.append(
-				additionalMatches.children().map((e) => e.setStyle('order', '1000'))
+				additionalMatches.children().map((event) => event.setStyle('order', '1000'))
 			);
 		}
 		// document.querySelector('#matches').append(matchEl);
 	});
-	highlightsEl.children().forEach((e) => e.show());
+	highlightsEl.children().forEach((el) => el.show());
 	loadingHighlights.hide();
 
-	Array.from(event.teams.values()).forEach((t) => {
-		api.getTeamData(t.teamNumber).then((results) => results.json()).then((json) => {
-			t.name = json.name;
-			t.schoolName = json.name;
-			t.state = json.state;
-			t.city = json.city;
-			Array.from(document.querySelectorAll(`.t${t.teamNumber}-name`)).forEach((x) => x.innerHTML = t.name);
-			Array.from(document.querySelectorAll(`.t${t.teamNumber}-city`)).forEach((x) => x.innerHTML = `${t.city}, ${t.state}`);
-			// console.debug(`.t${t.teamNumber}-name`);
+	loadTeamData();
+
+	if (thisEvent.hasEnded) {
+		const api = new LocalFtcEventApi({
+			seasonCode: links.ftcSeason
 		});
-	})
+		api.getEventAdvancementData(thisEvent.eventCode)
+			.then((response) => {
+				return response.ok ? response.json() : null;
+			})
+			.then((data) => {
+				if (!data || !Object.hasOwn(data, 'advancement') || !data.advancement || data.advancement.length == 0) return;
+				// console.debug(data);
+				const advancementData = div().addClass('card text-bg-dark flex-basis-auto flex-basis-sm-30rem mx-3 m-md-0 rounded-4 overflow-hidden').append(
+					div().addClass('card-header py-3 border-bottom').setStyle('--bs-card-cap-bg: rgba(0, 0, 0, .25); --bs-border-color: rgba(255, 255, 255, .35);').append(
+						h(3, 'Advancement').addClass('card-title fw-bold text-center p-0 m-0 text-warning'),
+					),
+					div().addClass('card-body d-grid align-items-stretch alternate-rows').append(
+						...data.advancement.map((t) => generateTeamRowForAdvancement(t)),
+					)
+				)
+				
+				// firstDiv.parent().insertAfter(pageContent, firstDiv);
+				loadingMatches.appendAfter(
+					advancementData
+				);
+				DomElement.from('#event-rankings').addClass('has-advancements')
+				
+				
+				
+				
+			})
+	}
 		
 		
 			// if (!!match && match.length > 0) {
@@ -527,4 +673,6 @@ export async function loadData(eventKey, highlights = {}, links = null, videos =
 	
 
 }
+
+
 	

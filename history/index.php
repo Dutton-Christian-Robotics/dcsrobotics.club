@@ -16,7 +16,7 @@
 			</div>
 		</div>
 		
-		<main class="p-3 p-md-5 d-flex gap-3 flex-column flex-md-row align-items-md-start justify-content-md-center flex-wrap">
+		<main class="p-3 p-md-5 d-flex gap-3 flex-column flex-md-row align-items-md-stretch justify-content-md-center flex-wrap">
 			<? 
 			$n = count($seasonInfo);
 			foreach (array_reverse($seasonInfo) as $s) { ?>

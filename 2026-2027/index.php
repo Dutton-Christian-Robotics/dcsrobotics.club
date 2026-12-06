@@ -6,7 +6,7 @@
 		"years" => "2026-2027",
 		"gameName" => "BIOBUZZ",
 		"logoImageUrl" => "/images/first_canopy_ftc_biobuzz_logo_vertical_rgb_fullcolor.png",
-		"fieldImageUrl" => "/images/biobuzz_field.jpg",
+		"fieldImageUrl" => "/images/biobuzz_field_labeled.jpg",
 		// "additionalFieldInfo" => [
 		// 	array(
 		// 		"url" => "/images/decode_field_detailed.jpg",
@@ -16,39 +16,43 @@
 		
 	);
 
-/*	
 	$botInfo = array(
 		"photos" => [
-			"/images/robots/decode/decode_render_1.png",
-			"/images/robots/decode/tut_revised.jpg",
-			"/images/robots/decode/tut_undercarriage_revised.jpg",
+			"/images/robots/biobuzz/biobuzz_render_1.png",
+			"/images/robots/biobuzz/biobuzz_render_2.png",
+			"/images/robots/biobuzz/biobuzz_photo_1.png",
 		],
 		"features" => array(
 			array(
 				"key" => "Name",
-				"value" => "Little Tut",
+				"value" => "The Pollinator!",
 				"icon" => "fa-hand-wave"
 			),
 			array(
 				"key" => "Drivetrain",
-				"value" => "four wheel mecanum, each wheel powered by a REV HD Hex motor with UltraPlanetary Gearbox and per-wheel drive belts",
+				"value" => "four wheel mecanum, each powered by a REV HD Hex motor with UltraPlanetary Gearbox and per-wheel drive belts",
 				"icon" => "fa-conveyor-belt"
 			),
 			array(
 				"key" => "Shooter",
-				"value" => "double custom-molded compliant wheels powered by per-wheel REV HD Hex motors with UltraPlanetary Gearbox, with a servo-controlled artifact gate.",
+				"value" => "four custom-molded compliant wheels powered by dual REV HD Hex motors with UltraPlanetary Gearboxes, with a servo-controlled element control gate and a REV Core Hex motor-driven lift wheel. Dual side-mounted agitators powered by servos push scoring elements towards the center of the robot.",
 				"icon" => "fa-star-shooting"
 			),
 			array(
 				"key" => "Intake",
-				"value" => "horizontally-mounted lower intake with custom-molded compliant wheels powered by a goBILDA continuous rotation servo; two vertically-mounted middle intakes with custom-molded compliant wheels each powered by a goBILDA continuous rotation servo; upper horizontally-mounted intake wheel with surgical tubing, powered by double goBILDA continuous rotation servos",
+				"value" => "horizontally-mounted lower intake with custom-molded intake teeth, amd upper horizontally-mounted intake wheel with surgical tubing, both powered by a REV HD Hex motor with a chain drive",
 				"icon" => "fa-arrow-right-to-bracket"
 			),
 			array(
-				"key" => "Carousel",
-				"value" => "plexiglass and wire spring wheel for moving artifacts throughout the bot, powered by a REV HD Hex motor with UltraPlantary Gearbox and 90 Degree Gearbox",
-				"icon" => "fa-rotate-right"
+				"key" => "Proboscis",
+				"value" => "horizontally extending tray that slides out from under the robot to help remove pollen from flowers, powered by two continuous rotation servos",
+				"icon" => "fa-hand-holding"
 			),
+			// array(
+			// 	"key" => "Carousel",
+			// 	"value" => "plexiglass and wire spring wheel for moving artifacts throughout the bot, powered by a REV HD Hex motor with UltraPlantary Gearbox and 90 Degree Gearbox",
+			// 	"icon" => "fa-rotate-right"
+			// ),
 			array(
 				"key" => "Lighting",
 				"value" => "full-color LED light strip powered by REV Blinkin Driver, capable of indicating alliance and bot status by way of color and light patterns",
@@ -59,14 +63,14 @@
 				"value" => "two dead-wheel odometry pods feeding data to a goBILDA Pinpoint computer",
 				"icon" => "fa-compass"
 			),
-			// array(
-			// 	"key" => "Vision",
-			// 	"value" => "triple detection zone with mean saturation comparison, powered by Aluratek Ultra 2K Live camera and VisionPortal",
-			// 	"icon" => "fa-lightbulb-on"
-			// ),
+			array(
+				"key" => "Vision",
+				"value" => "Aluratek Ultra 2K Live camera for AprilTag detection through VisionPortal",
+				"icon" => "fa-video"
+			),
 			array(
 				"key" => "Awards",
-				"value" => "Inspire Award, 1st Place (Grand Rapids); Think Award, 1st Place (Kentwood); Advanced to MI State Championship (Kentwood and Grand Rapids)",
+				"value" => "Inspire Award, 1st Place (West Michigan League Tournament); Inspire Award, 3rd Place (Kentwood); Advanced to MI State Championship (Kentwood and West Michigan League Tournament)",
 				"icon" => "fa-trophy"
 			),
 		)
@@ -74,11 +78,11 @@
 	
 	$teamPhotos = [
 		array(
-			"url" => "/images/photos_kentwood25/team.jpg",
-			"caption" => "Team photo taken on November 1, 2025"
+			"url" => "/images/photos_biobuzz/team_11-14-26.jpg",
+			"caption" => "Team photo taken on November 14, 2026 at the Kentwood Qualifer after earning advancement to states."
 		)	
 	];
-*/	
+
 	$seasonResources = [
 		// array(
 		// 	"icon" => "fa-hourglass-half",
@@ -98,14 +102,28 @@
 			"url" => "https://ftc-resources.firstinspires.org/ftc/game/manual",
 			"description" => "This manual describes the general setup and play of the BIOBUZZ game."
 		),
-/*		
+		array(
+			"icon" => "fa-map",
+			"title" => "Topdown View of the Field",
+			"url" => "../images/biobuzz_field_topdown.jpg",
+			"target" => "_blank",
+			"description" => "Useful for planning, this image provides a clear overview of the field for BIOBUZZ."
+		),
+		array(
+			"icon" => "fa-map",
+			"title" => "Topdown View of the Field, with Coordinate Axes",
+			"url" => "../images/biobuzz_field_coordinates.jpg",
+			"target" => "_blank",
+			"description" => "Useful for planning autonomous."
+		),
 		array(
 			"icon" => "fa-hundred-points",
 			"title" => "Scoring Summary",
-			"url" => "../images/decode_point_summary.jpg",
+			"url" => "../images/biobuzz_point_summary.jpg",
 			"target" => "_blank",
 			"description" => "This is a copy of the table from the Competition Manual which describes how to score points in the game."
 		),
+/*		
 		array(
 			"icon" => "fa-map-location",
 			"title" => "Detailed Field Diagram",
@@ -124,7 +142,7 @@
 		array(
 			"icon" => "fa-messages-question",
 			"title" => "FTC Question and Answer System",
-			"xurl" => "https://ftc-qa.firstinspires.org",
+			"url" => "https://game-qa.firstinspires.org/",
 			"description" => "This board is considered the official place to get answers to questions about the rules, gameplay, or strategy. The board will open several weeks after the game reveal."
 		),
 		// array(
@@ -135,7 +153,7 @@
 		// ),
 	];
 
-	$seasonItems = [
+	$seasonEvents = [
 /*
 		array(
 			"title" => "MI State Championship NW",
@@ -253,7 +271,7 @@
 						"class" => "btn-secondary"
 					),
 					// array(
-					// 	"title" => "Live Steram",
+					// 	"title" => "Live Stream",
 					// 	"url" => "https://www.youtube.com/live/bktUyNzvGWY",
 					// 	"class" => "btn-secondary"
 					// ),
@@ -335,33 +353,118 @@
 			"icon" => "fa-duotone fa-calendar-star",
 			"when" => "December 11-12, 2026",
 			"points" => [
-				"More details coming soon",
+				"We're headed to states!. Our state event will be in Midland, MI this year.",
+				"More details as the event approaches."
 			],
+			"buttons" => array(
+				"right" => [
+					array(
+						"title" => "Details",
+						"url" => "/2026-2027/events/mistatenw",
+						"class" => "btn-dark"
+					)
+				]
+			)
 		),
 		array(
-			"title" => "GVSU League Tournament",
+			"title" => "West MI League Tournament",
 			"icon" => "fa-duotone fa-calendar-star",
 			"when" => "December 4-5, 2026",
 			"points" => [
-				"More details coming soon",
+				"Ranked 5th at the end of qualifying matches",
+				"Captain of Alliance 3",
+				"First place for the Inspire Award",
+				"Advanced to State Championship",
 			],
-		),
-		array(
-			"title" => "Frutport Qualifier",
-			"icon" => "fa-duotone fa-calendar-star",
-			"when" => "November 20-21, 2026",
-			"points" => [
-				"More details coming soon",
-			],
+			"buttons" => array(
+				"right" => [
+					array(
+						"title" => "Details",
+						"url" => "/2026-2027/events/wmleaguetournament",
+						"class" => "btn-dark"
+					),
+					array(
+						"title" => "Watch Live",
+						"url" => "https://www.youtube.com/live/Yw2Q-juhGfQ",
+						"class" => "btn-dark"
+					)
+				]
+			)
 		),
 		array(
 			"title" => "Kentwood Qualifier",
 			"icon" => "fa-duotone fa-calendar-star",
 			"when" => "November 13-14, 2026",
 			"points" => [
-				"More details coming soon",
+				"Ranked 20th at the end of qualifying matches",
+				"Chosen as partner for Alliance 3",
+				"Third place for the Inspire Award",
+				"Advanced to State Championship",
 			],
+			"buttons" => array(
+				"right" => [
+					array(
+						"title" => "Details",
+						"url" => "/2026-2027/events/kentwood",
+						"class" => "btn-dark"
+					)
+				]
+			)
 		),
+		array(
+			"title" => "West MI League Meets",
+			"icon" => "fa-duotone fa-calendar-star",
+			"when" => "Friday November 6 and Saturday November 7",
+			"points" => [
+				"League 1: 4-1 record, ranked 1st at the end",
+				"League 2: 3-2 record, ranked 4th at the end",
+				"League 3: 2-3 record, ranked 5th at the end, first in cummulative league rankings",
+			],
+			"buttons" => array(
+				"left" => [
+					array(
+						"title" => "11/06 PM",
+						"url" => "/2026-2027/events/league1",
+						"class" => "btn-dark"
+					),
+					array(
+						"title" => "11/07 AM",
+						"url" => "/2026-2027/events/league2",
+						"class" => "btn-dark"
+					),
+					array(
+						"title" => "11/07 PM",
+						"url" => "/2026-2027/events/league3",
+						"class" => "btn-dark"
+					),
+					array(
+						"title" => "11/21 AM",
+						"url" => "/2026-2027/events/league8",
+						"class" => "btn-dark"
+					),
+					array(
+						"title" => "11/21 PM",
+						"url" => "/2026-2027/events/league9",
+						"class" => "btn-dark"
+					),
+				],
+				"right" => [
+					array(
+						"title" => "Rankings",
+						"url" => "/2026-2027/events/wmleague",
+						"class" => "btn-dark"
+					)
+				]
+			),
+		),
+		// array(
+		// 	"title" => "Fruitport Qualifier?",
+		// 	"icon" => "fa-duotone fa-calendar-star",
+		// 	"when" => "November 20-21, 2026",
+		// 	"points" => [
+		// 		"At this moment we don't yet know which events we have been accepted to. This page will be updated when we have a definitive schedule.",
+		// 	],
+		// ),
 
 		// array(
 		// 	"title" => "Scrimmage with Calvin Christian and Potter's House",
@@ -415,46 +518,18 @@
 		// )
 	];
 
-/*
+
 	$seasonPhotos = [
 		array(
-			"url" => "/images/photos_kentwood25/3855474955267872856.jpg",
-			"caption" => ""
+			"url" => "/images/photos_league26/IMG_20261107_114334404_HDR.jpg",
+			"caption" => "The team pitches in to repair the robot before a league match."
 		),
 		array(
-			"url" => "/images/photos_kentwood25/IMG_3543.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_kentwood25/PXL_20251011_133110617.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_kentwood25/20251009_184823.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_kentwood25/PXL_20250911_230526550.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_grandrapids25/IMG_20251108_172957903.jpg",
-			"caption" => "Kenny, captain for our Grand Rapids qualifier. Captain Shark doo doot doo doot..."
-		),
-		array(
-			"url" => "/images/photos_grandrapids25/IMG_20251108_184929186.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_grandrapids25/IMG_20251108_111506426_HDR.jpg",
-			"caption" => ""
-		),
-		array(
-			"url" => "/images/photos_grandrapids25/IMG_20251108_120920068.jpg",
-			"caption" => "Talking with the judges in the pit at Ottawa Hills."
+			"url" => "/images/photos_league26/PXL_20261107_004047643.jpg",
+			"caption" => "Ready to start a league match."
 		),
 	];
-*/
+
 	
 	$subteams = [
 		array(
@@ -468,43 +543,51 @@
 					"role" => "Coach"
 				),
 				array(
-					"name" => "Sam",
+					"name" => "Sam K",
 					"role" => "8th Grade"
 				),
 				array(
-					"name" => "Colin",
+					"name" => "Colin DV",
 					"role" => "8th Grade"
 				),
 				array(
-					"name" => "Royce",
+					"name" => "Royce D",
 					"role" => "8th Grade"
 				),
 			]
 		),
 		array(
-			"title" => "Engineering Team",
+			"title" => "Mechanical Team",
 			"icon" => "fa-gears",
 			"description" => "Responsible for design and construction of the the robot's mechanical systems.",
 			"members" => [
+				array(
+					"name" => "Weston B",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Yeshaya B",
+					"role" => "8th Grade"
+				),
+				array(
+					"name" => "Maeli F",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Kevin H",
+					"role" => "8th Grade"
+				),
+				array(
+					"name" => "Matt Hirdes",
+					"role" => "Mentor"
+				),
 				array(
 					"name" => "Joe Klynstra",
 					"role" => "Mentor"
 				),
 				array(
-					"name" => "Sam K",
-					"role" => "7th Grade"
-				),
-				array(
-					"name" => "Royce D",
-					"role" => "7th Grade"
-				),
-				array(
 					"name" => "Jay N",
-					"role" => "7th Grade"
-				),
-				array(
-					"name" => "Kevin H",
-					"role" => "7th Grade"
+					"role" => "8th Grade"
 				),
 			]
 		),
@@ -514,20 +597,36 @@
 			"description" => "In charge of pit design, sponsorships, fundraising, apparel design, and other public elements of the team.",
 			"members" => [
 				array(
-					"name" => "Abby DV",
-					"role" => "8th Grade"
-				),
-				array(
-					"name" => "Ashlee VK",
+					"name" => "Will C",
 					"role" => "7th Grade"
 				),
 				array(
 					"name" => "Betsy DV",
-					"role" => "7th Grade"
+					"role" => "8th Grade"
 				),
 				array(
 					"name" => "Jackie DeVries",
 					"role" => "Mentor"
+				),
+				array(
+					"name" => "Maggie DV",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Kate Klynstra",
+					"role" => "Mentor"
+				),
+				array(
+					"name" => "Mike R",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Ashlee VK",
+					"role" => "8th Grade"
+				),
+				array(
+					"name" => "Clara W",
+					"role" => "7th Grade"
 				),
 			]
 		),
@@ -537,17 +636,27 @@
 			"description" => "Responsible for high-level game strategy, oversight of competition scouting, and field management.",
 			"members" => [
 				array(
-					"name" => "Connor G",
+					"name" => "Collin DV",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Maeli F",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Kevin H",
 					"role" => "8th Grade"
 				),
 				array(
-					"name" => "Jack R",
+					"name" => "Ashlee VK",
 					"role" => "8th Grade"
 				),
 				array(
 					"name" => "Dan VanKalker",
 					"role" => "Mentor"
 				),
+
+
 			]
 		),
 		array(
@@ -557,10 +666,18 @@
 			"members" => [
 				array(
 					"name" => "Kevin H",
-					"role" => "7th Grade"
+					"role" => "8th Grade"
 				),
 				array(
 					"name" => "Ashlee VK",
+					"role" => "8th Grade"
+				),
+				array(
+					"name" => "Collin DV",
+					"role" => "7th Grade"
+				),
+				array(
+					"name" => "Maeli F",
 					"role" => "7th Grade"
 				),
 			]
@@ -571,42 +688,38 @@
 			"description" => "The next generation of roboticists.",
 			"private" => true,
 			"members" => [
+				// array(
+				// 	"name" => "Elly B",
+				// 	"role" => "6th Grade"
+				// ),
 				array(
-					"name" => "Elly B",
-					"role" => "6th Grade"
-				),
-				array(
-					"name" => "Collin DV",
-					"role" => "6th Grade"
-				),
-				array(
-					"name" => "Maeli F",
-					"role" => "6th Grade"
-				),
-				array(
-					"name" => "Trevor H",
-					"role" => "6th Grade"
-				),
-				array(
-					"name" => "Mike R",
-					"role" => "6th Grade"
-				),
-				array(
-					"name" => "Kate Klynstra",
+					"name" => "Heather Gilman",
 					"role" => "Mentor"
 				),
 				array(
-					"name" => "Phil Lyzenga",
-					"role" => "Mentor"
-				),
-				array(
-					"name" => "Mike VanLaan",
-					"role" => "Mentor"
-				),
-				array(
-					"name" => "Mikayla VL",
+					"name" => "Kenna G",
 					"role" => "6th Grade"
 				),
+				array(
+					"name" => "Cayden M",
+					"role" => "6th Grade"
+				),
+				array(
+					"name" => "Caleb W",
+					"role" => "6th Grade"
+				),
+				array(
+					"name" => "Steve Weldon",
+					"role" => "Mentor"
+				),
+			// 	array(
+			// 		"name" => "Mike VanLaan",
+			// 		"role" => "Mentor"
+			// 	),
+			// 	array(
+			// 		"name" => "Mikayla VL",
+			// 		"role" => "6th Grade"
+			// 	),
 			]
 		),
 		array(
@@ -653,10 +766,12 @@
 		
 		<? if ($showPageNavigation) { ?>
 			<nav xclass="d-none" class="p-3 pb-md-2 d-flex flex-wrap justify-content-center align-items-start bg-dark text-white gap-4">
-				<div class="d-none" xclass="d-flex flex-column align-items-center gap-1 col-1 cursor-pointer" onclick="self.location.href='#bot'">
+				<? if(isset($botInfo)) { ?>
+				<div class="d-flex flex-column align-items-center gap-1 col-1 cursor-pointer" onclick="self.location.href='#bot'">
 					<i class="fa-solid fa-robot-astromech fa-2x"></i>
 					<span class="d-none d-md-block">Bot</span>
 				</div>
+				<? } ?>
 				<div class="d-none" xclass="d-flex flex-column align-items-center gap-1 col-1 cursor-pointer" onclick="self.location.href='#team'">
 					<i class="fa-solid fa-users fa-2x"></i>
 					<span class="d-none d-md-block">Team</span>
@@ -705,23 +820,23 @@
 			</article>
 		<? } ?>
 		
+		<article xclass="d-none" class="d-flex align-items-center justify-content-center flex-column p-3 p-md-5  bg-dark bg-opacity-50">
 		<? if (isset($teamPhotos)) { ?>
-			<article xclass="d-none" class="d-flex align-items-center justify-content-center flex-column p-3 p-md-5  bg-dark bg-opacity-50">
 				<h5 class="w-auto text-headline fw-normal fs-2 text-white fw-normal text-align-center d-inline-block text-shadow-1"><a name="team">Meet the Team</a></h5>
 				<div xclass="d-none" class="d-flex justify-content-center flex-column flex-md-row">
 					<? foreach ($teamPhotos as $p) { ?>
 						<a data-bs-toggle="modal" data-bs-target="#photoModal" data-photo-caption="<?= $p['caption'] ?>" class="cursor-pointer"><img src="<?= $p['url'] ?>" alt="<?= $p['caption'] ?>" class="mh-6rem border border-3 border-white rounded"/></a>
 					<? } ?>
 				</div>
-			</article>		
 		<? } ?>
+		</article>		
 		
 		<article class="d-flex flex-column p-3 p-md-5 gap-2 justify-content-center align-items-center">
 			<h5 class="w-auto text-headline text-align-center text-md-start fw-normal fs-2 text-white fw-normal d-inline-block text-shadow-1"><a name="season">Our Season</a></h5>
 			
 			<div class="d-flex m-md-0 gap-3 flex-wrap justify-content-center w-100">
 				
-				<? foreach ($seasonItems as $i) { ?>
+				<? foreach ($seasonEvents as $i) { ?>
 					<div class="card bg-warning flex-grow-1 flex-lg-grow-0 flex-basis-md-30rem">
 						<div class="card-body p-4 d-flex gap-3">
 							<i class="<?= $i['icon'] ?> fa-3x text-dark"></i>
@@ -742,12 +857,12 @@
 						<? if (!!$i['buttons']) { ?>
 							<div class="card-footer d-flex justify-content-between gap-2">
 							
-								<div class="d-flex gap-2">
+								<div class="d-flex gap-2 left-buttons">
 									<? foreach ($i['buttons']['left'] as $b) { ?>
 										<a href="<?= $b['url'] ?>" class="btn <?= $b['class'] ?> btn-sm text-white" role="button" <?= substr($b['url'], 0, 1) == "h" ? " target=\"_blank\"" : "" ?>><?= $b['title'] ?></a>
 									<? } ?>
 								</div>
-								<div class="d-flex gap-2">
+								<div class="d-flex gap-2 right-buttons">
 									<? foreach ($i['buttons']['right'] as $b) { ?>
 										<a href="<?= $b['url'] ?>" class="btn <?= $b['class'] ?> btn-sm text-white" role="button"<?= substr($b['url'], 0, 1) == "h" ? " target=\"_blank\"" : "" ?>><?= $b['title'] ?></a>
 									<? } ?>

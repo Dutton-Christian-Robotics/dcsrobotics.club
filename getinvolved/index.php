@@ -1,6 +1,6 @@
 <html>
 	<head>
-		<title>DCS Defender Robotics</title>
+		<title>DCS Defender Robotics: Get Involved!</title>
 		<? include "{$_SERVER['DOCUMENT_ROOT']}/includes/header.php"; ?>
   
 	</head>
@@ -25,7 +25,12 @@
 					<i class="fa-duotone fa-hand-holding-seedling fa-5x float-end"></i>
 					<h5 class="card-title text-headline fw-normal fs-2 border-bottom w-75 mb-3">Sponsor Our Team</h5>
 					<p class="fs-5">Unfortunately, a season of robotics is not cheap&mdash;from the cost of the parts that we use to build the robots, to competition fees and all that's involved in housing and feeding the team when away from home.</p>
-					<p class="fs-5 mb-0">We always welcome new sponsors to join the DCS Robotics family. Most sponsorships take the form of cash contributions, but in-kind donations can work as well. Every gift helps no matter the size!</p>
+					<p class="fs-5">We always welcome new sponsors to join the DCS Robotics family. Most sponsorships take the form of cash contributions, but in-kind donations can work as well. Every gift helps no matter the size!</p>
+					<p class="fs-5 mb-0">If you'd like to make a donation via Venmo, you'll find the information below.</p>
+					<div class="w-100 d-flex justify-content-center mt-4">
+						<img src="../images/dcs_venmo.jpg" style="width:30ch;">
+					</div>
+					
 				</div>
 				
 			</div>

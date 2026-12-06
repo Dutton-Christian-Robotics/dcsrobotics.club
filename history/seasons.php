@@ -128,7 +128,9 @@ $seasonInfo = array(
 		"icon" => "fa-bee",
 		"website" => array(
 			"url" => "/2026-2027"
-		)
+		),
+		"highlights" => "First year competing in the West Michigan League. Advanced to the Michigan state championship from both the Kentwood Qualifier and the League tournament. At the League tournament finished as Captain of the Finalist Alliance and winner of the Inspire Award.",
+
 	)
 );
 

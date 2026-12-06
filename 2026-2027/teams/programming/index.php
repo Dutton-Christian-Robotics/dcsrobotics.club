@@ -41,6 +41,12 @@
 					"url" => "https://developer.android.com/studio"
 				),
 				array(
+					"title" => "REV Hardware Client",
+					"icon" => "fa-hammer",
+					"description" => "Software tool for updating and configuring REV hardware devices..",
+					"url" => "https://docs.revrobotics.com/rev-hardware-client-2"
+				),
+				array(
 					"title" => "Online Java",
 					"icon" => "fa-mug-hot",
 					"description" => "This simple site allows you to quickly run basic Java code.",
@@ -77,6 +83,12 @@
 					"description" => "While we don't use it when we're learning to code, this text is a great introduction to Java programming concepts&mdash;and it's written to include the basics of programming FTC robots.",
 					"url" => "/media/LearnJavaForFTC.pdf"
 				),
+				array(
+					"title" => "Game Manual 0",
+					"icon" => "fa-book",
+					"description" => "Perhaps the most complete and in-depth guide to everything FIRST Robotics that you could ever want.",
+					"url" => "https://gm0.org/en/latest/"
+				),
 			]
 		),
 		array(
@@ -103,7 +115,7 @@
 				array(
 					"icon" => "fa-box",
 					"title" => "FtcRobotController repository",
-					"xurl" => "https://github.com/FIRST-Tech-Challenge/FtcRobotController",
+					"xurl" => "https://github.com/Dutton-Christian-Robotics/FtcRobotController-BIOBUZZ",
 					// "description" => "This repository contains the code for the FTC Robot Controller app. Version 10 is the official version for DECODE in 2025-2026."
 					"description" => "This repository contains the code for the FTC Robot Controller app."
 				),

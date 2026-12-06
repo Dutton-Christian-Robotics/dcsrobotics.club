@@ -18,23 +18,34 @@
 		// 		// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
 		// 	],
 		// ),
-		// array(
-		// 	"title" => "We're Headed to States!",
-		// 	"icon" => "fa-mitten",
-		// 	"body" => [
-		// 		'The NW Michigan State Championship in Muskegon will take place Friday December 12th and Saturday the 13th. Match results will be available here on our website.',
-		// 		// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
-		// 	],
-		// 	"linkUrl" => "/2025-2026/events/mistate",
+		array(
+			"title" => "Congratulations to our Lego League teams!",
+			"icon" => "fa-bee",
+			"body" => [
+				'Our Lego League teams competed on Saturday December 5. The three teams took three of the top four slots in the competition, and team 65872 (Yellow) is headed to the State Championship!',
+				// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
+			],
+		// 	"linkUrl" => "/2026-2027/events/mistatenw",
 		// 	"linkText" => "Details"
-		// ),
+		),
+		array(
+			"title" => "We're Headed to States!",
+			"icon" => "fa-mitten",
+			"body" => [
+				'Thanks to a combination of factors, we have advanced to the NW Michigan State Championship from the Kentwood Qualifier. The NW Michigan State Championship is in Midland, MI this year at Northwood University.',
+				// '<div xclass="d-none"><span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.</div>',
+			],
+			"linkUrl" => "/2026-2027/events/mistatenw",
+			"linkText" => "Details"
+		),
 		// array(
-		// 	"title" => "Join us at Ottawa Hills, November 8&mdash;Live or Online",
+		// 	"title" => "It's time for the Kentwood qualifier!",
 		// 	"icon" => "fa-tower-cell",
 		// 	"body" => [
-		// 		'<span xclass="d-none"><a href="https://www.youtube.com/live/bktUyNzvGWY" target="_blank" class="text-black">Watch us on the live event stream.</a></span> You can also visit the <a href="https://ftc-events.firstinspires.org/2025/USMIGRQ" target="_blank" class="text-black">FTC Event page</button> for results.',
+		// 		'<p xclass="d-none">Today Saturday, November 14, is our Kentwood qualifier where we\'re hoping for a golden ticket to the state championship!</p>',
+		// 		'<p><a href="https://www.youtube.com/watch?v=_1CwAGHePmw" target="_blank" class="text-black">Watch us on the live event stream</a> (only active during the event).</span> You can also visit our <a href="/2026-2027/events/kentwood" class="text-black">event page</button> for live results.</p>'
 		// 	],
-		// 	"linkUrl" => "/2025-2026/events/grandrapids",
+		// 	"linkUrl" => "/2026-2027/events/kentwood",
 		// 	"linkText" => "Details"
 		// ),
 		// array(
@@ -58,16 +69,16 @@
 		// 	"linkText" => "Sign-up a student now!",
 		// 	"linkTarget" => "new"
 		// ),
-		array(
-			"title" => "BIOBUZZ is here!",
-			"icon" => "fa-bullhorn",
-			"body" => [
-				"This season's game reveal took place on Saturday September 12, 2026 at 12:00pm. This link takes you directly to the YouTube reveal video."
-			],
-			"linkUrl" => "https://www.youtube.com/watch?v=gO98TkgY0kI",
-			"linkText" => "Watch the reveal!",
-			"linkTarget" => "new"
-		),
+		// array(
+		// 	"title" => "BIOBUZZ is here!",
+		// 	"icon" => "fa-bullhorn",
+		// 	"body" => [
+		// 		"This season's game reveal took place on Saturday September 12, 2026 at 12:00pm. This link takes you directly to the YouTube reveal video."
+		// 	],
+		// 	"linkUrl" => "https://www.youtube.com/watch?v=gO98TkgY0kI",
+		// 	"linkText" => "Watch the reveal!",
+		// 	"linkTarget" => "new"
+		// ),
 		// array(
 		// 	"title" => "BIOBUZZ is Coming!",
 		// 	"icon" => "fa-bullhorn",
@@ -125,13 +136,14 @@
 		"body" => [
 			'The game for the 26-27 season is named "BIOBUZZ" and involves placing pollen and nectar into flowers and bee hives.'
 		],
-		// "highlights" => [
+		"highlights" => [
 			// 'Finished in 18th place in our division during our third time at the Michigan State Championship; selected as a partner for Alliance 4.',
 			// 'Finished in 10th place and were part of Alliance 3 at the <a href="/2024-2025/events/fruitport">Fruitport qualification event</a> <b>and advanced to state championship!</b>',
 		// 	'Finished first place and captain of Alliance 1, and won the Inspire Award at the <a href="/2025-2026/events/grandrapids">Grand Rapids qualification event</a>. If we hadn\'t <i>already</i> been qualified to states, we would have qualified here as well.',
-		// 	'Finished ninth place, part of Alliance 2, and won the Think Award at the <a href="/2025-2026/events/kentwood">Kentwood qualification event</a>. All this together has earned us a trip to the State Championship in Muskegon!',
+			'Finished in 5th place, Captain of Alliance 3 (the finalist alliance), and first place Inspire Award at the <a href="/2026-2027/events/wmleaguetournament">West Michigan League tournament</a>. If we weren\'t already advancing to states, we would have from this event.',
+			'Finished in 20th place, part of Alliance 3, and third place Inspire Award at the <a href="/2026-2027/events/kentwood">Kentwood qualification event</a>. All this together has earned us a trip to the State Championship in Midland!',
 		// 	'Finished 19th in our division at the Michigan State NW Championship, with a record of 3 wins and 4 losses.'
-		// ]
+		]
 	);
 
 
@@ -161,12 +173,12 @@
 		<? } ?>
 		<div class="p-3 p-md-5 mt-3 mt-md-0 gap-5 d-flex flex-column flex-md-row text-white align-items-md-start justify-content-lg-center">
 			<div class="order-1 order-md-0 flex-basis-sm-40rem d-none">
-				<img src="/images/team_11-02-23.jpg" class="w-100 rounded" style=""/>
-				<div class="mt-1 text-center text-white-50 d-none">Photo after winning the Inspire Award at the Fruitport Qualifier (November 19, 2022)</div>
+				<img src="/images/photos_biobuzz/team_11-14-26.jpg" class="w-100 rounded" style="" alt="Photo after earning advancement at the Kentwood Qualifier (November 14, 2026)"/>
+				<div class="mt-1 text-center text-white-50 d-none">Photo after earning advancement at the Kentwood Qualifier (November 14, 2026)</div>
 			</div>
 			<div class="card bg-transparent text-white border-0 flex-basis-auto flex-basis-sm-40rem order-0 order-md-1">
-				<img src="/images/photos_kentwood25/team.jpg" class="w-100 rounded" style=""/>
-				<div class="card-body p-0 p-lg-4 text-shadow-1">
+				<img src="/images/photos_biobuzz/team_11-14-26.jpg" class="w-100 rounded" style="" alt="Photo after earning advancement at the Kentwood Qualifier (November 14, 2026)"/>
+				<div class="card-body p-0 p-lg-4 text-shadow-1 mt-4 mt-md-0">
 					<i class="fa-duotone fa-house-chimney fa-5x float-end"></i>
 					<h5 class="card-title text-headline fw-normal fs-2 border-bottom w-75 mb-3">Welcome!</h5>
 					<p class="fs-5">Welcome to the home for Dutton Christian School's FTC robotics team, #15815. The team is currently going into its ninth season, having started in the 2018-2019 academic year. Our FIRST Tech Challenge team includes approximately twenty students in grades 6, 7, and 8.</p>

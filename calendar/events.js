@@ -13,7 +13,9 @@ export const events = [
 		until: "2026-11-12",
 		except: [
 			'2026-09-10',
-			'2026-09-16'
+			'2026-09-16',
+			'2026-09-30',
+			'2026-11-09'
 		],
 		icon: "fa-screwdriver-wrench"
 	},
@@ -57,34 +59,182 @@ export const events = [
 		]
 	},
 	{
+		name: "Metal4Metal",
+		start: "2026-10-30T07:30",
+		end: "2026-10-30T08:00",
+		icon: "fa-recycle",
+		location: "North Campus",
+		description: [
+			"Support your DCS Robotics team by donating your pop cans and bottles! We'll turn them into cash to help pay for robot parts, practice materials, and competition fees. You can donate at any time, but special collections will happen at morning drop off on Friday, October 30 at the north campus. Team members will be at the curb ready to help unload!"
+		]
+	},
+	{
 		name: "Encounter Church Trunk or Treat",
 		start: "2026-10-09T17:30",
 		end: "2026-10-09T20:00",
 		icon: "fa-jack-o-lantern"
 	},
 	{
-		name: "Kentwood Qualifier?",
+		name: "Kentwood Qualifier",
 		start: "2026-11-14T07:00",
 		end: "2026-11-14T19:00",
 		icon: "fa-trophy",
+		location: "East Kentwood Freshman Campus",		
 		links: [{
 			url: "/2026-2027/events/kentwood",
 			text: "Visit the event page"
-		}]
+		}],
+		description: [
+
+		]
+	},
+	// {
+	// 	name: "Fruitport Qualifier TBD",
+	// 	start: "2026-11-21T07:00",
+	// 	end: "2026-11-21T19:00",
+	// 	icon: "fa-trophy",
+	// 	description: [
+	// 		"Whether we attend this event depends on how many teams want to sign-up."
+	// 	]
+	// },
+	{
+		name: "West MI League Meet",
+		start: "2026-11-06T17:00",
+		end: "2026-11-06T20:00",
+		icon: "fa-trophy",
+		location: "GVSU Shape Innovation Design Center",
+		links: [{
+			url: "https://maps.app.goo.gl/6Gb48WnQ5CBzSXVC7",
+			text: "Map to Location",
+			target: "_blank"
+		}],
+		description: [
+		]
 	},
 	{
-		name: "Fruitport Qualifier?",
-		start: "2026-11-21T07:00",
-		end: "2026-11-21T19:00",
-		icon: "fa-trophy"
+		name: "West MI League Meet",
+		start: "2026-11-07T08:00",
+		end: "2026-11-07T11:00",
+		icon: "fa-trophy",
+		location: "GVSU Shape Innovation Design Center",
+		links: [{
+			url: "https://maps.app.goo.gl/6Gb48WnQ5CBzSXVC7",
+			text: "Map to Location",
+			target: "_blank"
+		}],
+		description: [
+		]
+	},
+	{
+		name: "West MI League Meet",
+		start: "2026-11-07T12:00",
+		end: "2026-11-07T15:00",
+		icon: "fa-trophy",
+		location: "GVSU Shape Innovation Design Center",
+		links: [{
+			url: "https://maps.app.goo.gl/6Gb48WnQ5CBzSXVC7",
+			text: "Map to Location",
+			target: "_blank"
+		}],
+		description: [
+		]
 	},
 	{
 		name: "MI State Championship NW",
 		start: "2026-12-11T07:00",
 		end: "2026-12-12T19:00",
 		icon: "fa-trophy-star",
+		location: "Northwood University; Midland, MI",
+		links: [
+			{
+				url: "https://maps.app.goo.gl/qZ1QfL2jiaSwq6TJ9",
+				text: "Map to Location",
+				target: "_blank"
+			},
+			{
+				url: "/2026-2027/events/mistatenw",
+				text: "Event details page",
+			}
+		],
+
+	},
+	{
+		name: "West MI League Tournament",
+		start: "2026-12-04T07:00",
+		end: "2026-12-05T19:00",
+		icon: "fa-trophy-star",
+		location: "Grand Rapids University Preparatory",
+		links: [
+			{
+				url: "https://maps.app.goo.gl/aRCkHwngFFMaTUsU8",
+				text: "Map to Location",
+				target: "_blank"
+			},
+			{
+				url: "/2026-2027/events/wmleaguetournament",
+				text: "Event details page",
+			}
+
+		],
 		description: [
-			"To be invited to this event we need to win an advancement ticket at a qualifying event."
 		]
-	}
+	},
+	{
+		name: "No Practice",
+		start: "2026-11-16",
+		end: "2026-11-16",
+		icon: "fa-calendar-xmark",
+		allDay: true,
+		description: [
+			"A day of rest after our busy competition weekend."
+		]
+	},
+	{
+		name: "No Practice",
+		start: "2026-11-19",
+		end: "2026-11-19",
+		icon: "fa-calendar-xmark",
+		allDay: true,
+		description: [
+			"No pratice due to parent-teacher conferences."
+		]
+	},
+	{
+		name: "No Practice",
+		start: "2026-11-23",
+		end: "2026-11-23",
+		icon: "fa-calendar-xmark",
+		allDay: true,
+		description: [
+			"No pratice due to parent-teacher conferences."
+		]
+	},
+	{
+		name: "Thanksgiving",
+		start: "2026-11-26",
+		end: "2026-11-26",
+		icon: "fa-turkey",
+		allDay: true,
+		description: [
+
+		]
+	},
+	{
+		name: "Practice",
+		start: "2026-12-01T18:00",
+		end: "2026-12-01T20:00",
+		icon: "fa-screwdriver-wrench",
+		description: [
+			"We'll be visiting the Legacy Christian robotics team and helping each other with judging practice. Students are to be picked up from Legacy."
+		]
+
+	},
+	{
+		name: "Practice",
+		start: "2026-12-03T18:00",
+		end: "2026-12-03T20:00",
+		icon: "fa-screwdriver-wrench",
+	
+	},
+
 ]

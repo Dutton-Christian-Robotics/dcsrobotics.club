@@ -43,6 +43,83 @@
 					type: "inspire",
 					positionLabel: "First Place",
 					position: "1",
+					season: "2026",
+					seasonName: "BIOBUZZ",
+					seasonLink: "/2026-2027",
+					eventName: "West Michigan League Tournament",
+					eventLink: "/2026-2027/events/wmleaguetournament"
+				},
+				{
+					name: "Finalist Alliance",
+					type: "winner",
+					// positionLabel: "First Place",
+					position: "2",
+					season: "2026",
+					seasonName: "BIOBUZZ",
+					seasonLink: "/2026-2027",
+					eventName: "West Michigan League Tournament",
+					eventLink: "/2026-2027/events/wmleaguetournament"
+				},
+				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2026",
+					seasonName: "BIOBUZZ",
+					seasonLink: "/2026-2027",
+					eventName: "West Michigan League Tournament",
+					eventLink: "/2026-2027/events/wmleaguetournament"
+				},
+				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2026",
+					seasonName: "BIOBUZZ",
+					seasonLink: "/2026-2027",
+					eventName: "Kentwood Qualifier",
+					eventLink: "/2026-2027/events/grandrapids"
+				},
+				{
+					name: "Inspire Award",
+					type: "inspire",
+					positionLabel: "Third Place",
+					position: "3",
+					season: "2026",
+					seasonName: "BIOBUZZ",
+					seasonLink: "/2026-2027",
+					eventName: "Kentwood Qualifier",
+					eventLink: "/2026-2027/events/grandrapids"
+				},
+				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2025",
+					seasonName: "DECODE",
+					seasonLink: "/2025-2026",
+					eventName: "Grand Rapids Qualifier",
+					eventLink: "/2025-2026/events/grandrapids"
+				},
+				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2025",
+					seasonName: "DECODE",
+					seasonLink: "/2025-2026",
+					eventName: "Kentwood Qualifier",
+					eventLink: "/2025-2026/events/kentwood"
+				},
+				{
+					name: "Inspire Award",
+					type: "inspire",
+					positionLabel: "First Place",
+					position: "1",
 					season: "2025",
 					seasonName: "DECODE",
 					seasonLink: "/2025-2026",
@@ -59,6 +136,17 @@
 					seasonName: "DECODE",
 					eventName: "Kentwood Qualifier",
 					eventLink: "/2025-2026/events/kentwood"
+				},
+				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2024",
+					seasonLink: "/2024-2025",
+					seasonName: "Into the Deep",
+					eventName: "Fruitport Qualifier",
+					eventLink: "/2024-2025/events/fruitport"
 				},
 				{
 					name: "Inspire Award",
@@ -127,6 +215,17 @@
 					eventLink: "/2022-2023/events/mistate"
 				},
 				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2022",
+					seasonLink: "/2022-2023",
+					seasonName: "PowerPlay",
+					eventName: "Fruitport Qualifier",
+					eventLink: "/2022-2023/events/fruitport"
+				},
+				{
 					name: "Inspire Award",
 					type: "inspire",
 					positionLabel: "First Place",
@@ -182,6 +281,17 @@
 					eventLink: "/2022-2023/events/kentwood"
 				},
 				{
+					name: "Advanced To States",
+					type: "stateadvance",
+					// positionLabel: "Third Place",
+					position: "0",
+					season: "2019",
+					seasonLink: "/2019-2020",
+					seasonName: "SkyStone",
+					eventName: "Kentwood Qualifier",
+					eventLink: "/2019-2020/events/kentwood"
+				},
+				{
 					name: "Winning Alliance",
 					type: "winner",
 					// positionLabel: "First Place",
@@ -192,6 +302,7 @@
 					eventName: "Kentwood Qualifier",
 					eventLink: "/2019-2020/events/kentwood"
 				},
+				
 			];
 			
 			function changeAwardDisplay() {
@@ -225,6 +336,7 @@
 
 				} else if (grouping == "By Position") {
 					const mapper = {
+						0: "n/a",
 						1: "First",
 						2: "Second",
 						3: "Third"

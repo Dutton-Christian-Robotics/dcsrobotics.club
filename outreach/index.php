@@ -52,7 +52,7 @@
 				<div class="card-body p-0 p-lg-4 text-shadow-1">
 					<i class="fa-duotone fa-family fa-5x float-end"></i>
 					<h5 class="card-title text-headline fw-normal fs-2 border-bottom w-75 mb-3">Building the Future</h5>
-					<p class="fs-5">Even in 2025, competitive robotics doesn't have the visibility of traditional school activities, such as sports or fine arts. Since the team's beginning, DCS Robotics has worked to build awareness and excitement among the school's younger grades&mdash;our future teammates. We've worked to build awareness through family robotics open houses, demonstrations for younger grades, and appearances during halftime at school basketball games.</p>
+					<p class="fs-5">Even in 2026, competitive robotics doesn't have the visibility of traditional school activities, such as sports or fine arts. Since the team's beginning, DCS Robotics has worked to build awareness and excitement among the school's younger grades&mdash;our future teammates. We've worked to build awareness through family robotics open houses, demonstrations for younger grades, and appearances during halftime at school basketball games.</p>
 				</div>				
 			</div>
 

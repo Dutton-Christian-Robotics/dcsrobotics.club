@@ -234,17 +234,20 @@ include "{$_SERVER['DOCUMENT_ROOT']}/history/seasons.php";
 						),
 						div().addClass('info').addClass(!!e.allDay ? 'all-day' : null).append(
 							h(2, e.name),
-							(!e.allDay
+							(!e.allDay || e.start == e.end
 								? h(3, e.startDt.toFormat('cccc LLLL d, yyyy'))
 								: null
 							),
-							div().addClass('info-grid').append(
-								label("Starts:"),
-								div(startDateAsText),
-								div(startExtraAsText),
-								label("Ends:"),
-								div(endDateAsText),
-								div(endExtraAsText),
+							(e.start !== e.end
+								? div().addClass('info-grid').append(
+									label("Starts:"),
+									div(startDateAsText),
+									div(startExtraAsText),
+									label("Ends:"),
+									div(endDateAsText),
+									div(endExtraAsText)
+								)
+								: null
 							),
 							(!!e.location
 								? div().addClass('mt-2 d-flex align-items-baseline gap-2').append(

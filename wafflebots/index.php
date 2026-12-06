@@ -17,14 +17,19 @@
 		
 		<div class="p-3 p-md-5 d-flex gap-3 flex-column flex-md-row align-items-md-start justify-content-md-center flex-wrap flex-md-nowrap bg-dark bg-opacity-25">
 			<div class="p-3 d-flex flex-row flex-wrap gap-3 flex-basis-auto justify-content-center order-1 order-md-0">
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_1.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_2.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_3.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_4.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_6.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_7.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_8.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
-				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_9.jpg" class="mw-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_1.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_2.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_3.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_4.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_6.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_7.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_8.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_9.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_10.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_11.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_12.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_13.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
+				<a data-bs-toggle="modal" data-bs-target="#photoModal" class="cursor-pointer"><img src="/wafflebots/images/wafflebot_14.jpg" class="mh-10rem border border-3 border-white rounded"/></a>
 			
 			</div>
 

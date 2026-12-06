@@ -39,24 +39,24 @@
 		<script src="/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 		<script type="module">
 			import { loadData } from "/includes/ftc_event.js";
-			// loadData("2526-FIM-KEQ", {
-			// 	// "ending": "TBD!",
-			// 	"alliance": "Picked as partner for Alliance 2",
-			// 	"awards": [
-			// 		"First place, Think Award"
-			// 	],
-			// 	"advancement": "Advanced to the State Championship",
-			// 	"notStarted": {
-			// 		"fa-map-location": "East Kentwood High School, Freshman Campus",
-			// 		"fa-clock": "7am - 7pm",
-			// 		"fa-calendar-star": "Saturday November 1, 2025",
-			// 	}
-			// }, {
-			// 	"ftcSeason": "2025",
-			// 	"ftcEventKey": "USMIKEQ",
-			// 	"streamUrl": "https://www.youtube.com/watch?v=rNXn5fO0kLs",
-			// 	"eventInfo": "https://docs.google.com/document/d/e/2PACX-1vQl0g7kexs1imPOsSG1jGo6E1LN-AwiqwPKZRWvKUbLRr2NuWDTXoily3faqkBpIomYkgMNw8s-MhWu/pub"	
-			// }, {
+			loadData("2627-FIM-KEQ", {
+				// "ending": "TBD!",
+				"alliance": "Picked as partner for Alliance 3",
+				"awards": [
+					"Third place, Inspire Award"
+				],
+				"advancement": "Advanced to the State Championship",
+				"notStarted": {
+					"fa-map-location": "East Kentwood High School, Freshman Campus",
+					"fa-clock": "7am - 7pm",
+					"fa-calendar-star": "Saturday November 14, 2026",
+				}
+			}, {
+				"ftcSeason": "2026",
+				"ftcEventKey": "USMIKEQ",
+				"streamUrl": "https://fimav.us/live/2026/USMIKEQ",
+				// "eventInfo": "https://docs.google.com/document/d/e/2PACX-1vQl0g7kexs1imPOsSG1jGo6E1LN-AwiqwPKZRWvKUbLRr2NuWDTXoily3faqkBpIomYkgMNw8s-MhWu/pub"	
+			}, {
 			// 	3: "https://www.youtube.com/embed/frkBi3i3X1w?si=UWzLPcgyylB_60wL",
 			// 	18: "https://www.youtube.com/embed/23r2LvXjw2I?si=GVs3Hysq9Zj9xaFe",
 			// 	25: "https://www.youtube.com/embed/SSuEU1Inbt4?si=WBAZGiyj5z9FZWt8",
@@ -65,7 +65,7 @@
 			// 	24001: "https://www.youtube.com/embed/U4JaibJmkdA?si=tN9LuZ8JX2rCjkmA",
 			// 	27001: "https://www.youtube.com/embed/QkCLziHiOu8?si=lGS5LOa8uK40vSxZ",
 			// 	29001: "https://www.youtube.com/embed/V5oiLc2w484?si=TZTw0Mqrq7WTULTv"
-			// }
+			}
 			
 			
 		);

@@ -34,6 +34,10 @@ export class DomElement {
 		}
 	}
 	
+	static dialog(id) {
+		return DomElement.create('dialog').setId(id);
+	}
+	
 	static img(url) {
 		return DomElement.create('img').setAttribute('src', url);
 	}
@@ -228,6 +232,10 @@ export class DomElement {
 		}
 		args.forEach(([k,v]) => this.el?.setAttribute(k, v));
 		return this;
+	}
+	
+	setDataAttribute(key, val) {
+		return this.setAttribute(`data-${key}`, val);
 	}
 	
 	setStyle(styles, value = null) {
@@ -438,6 +446,14 @@ export function div(txt) { // eslint-disable-line no-unused-vars
 	return dEl;
 }
 
+export function header(txt) { // eslint-disable-line no-unused-vars
+	const dEl = DomElement.create('header');
+	if (!!txt) {
+		dEl.setValue(txt);
+	}
+	return dEl;
+}
+
 export function a(text = "", href = null, onclick = null) { // eslint-disable-line no-unused-vars
 	let aEl = DomElement.create('a').setValue(text);
 	if (!!href) {
@@ -472,12 +488,16 @@ export function img(url) {
 
 
 
-export function ul() { // eslint-disable-line no-unused-vars
-	return DomElement.create('ul')
+export function ul(classes = '') { // eslint-disable-line no-unused-vars
+	return DomElement.create('ul').addClass(classes);
 }
 
 export function li() { // eslint-disable-line no-unused-vars
 	return DomElement.create('li')
+}
+
+export function dialog(id) {
+	return DomElement.dialog(id);
 }
 
 export function i(classes = '') {
@@ -589,6 +609,15 @@ export function toOrdinal(n) {
 	} else {
 		return `${n}th`;
 	}
+}
+
+export function chunkArray(arr, n) {
+	let remaining = [...arr];
+	let buffer = [];
+	while (remaining.length > 0) {
+		buffer.push(remaining.splice(0, n));
+	}
+	return buffer;
 }
 
 export function objectArrayToMap(arr, key = "id") {

@@ -17,17 +17,33 @@ export class FtcEvent {
 	endDate;
 	matches = new Map();
 	teams = new Map();
+	awards = [];
+	statsByTeam = new Map();
+	awardsByTeam = new Map();
+	rankings = new Map();
 
 	contructor() {
 
 	}
+
+	static fromJson(json) {
+		let event = new FtcEvent();
+		Object.entries(json).forEach(([k, v]) => event[k] = v);
+		return event;
+	}
+	
+
 
 	matchesForTeam(teamNumber) {
 		return Array.from(this.matches.values()).filter((m) => m.hasTeam(teamNumber));
 	}
 	
 	rankForTeam(teamNumber) {
-		return this.team(teamNumber).eventRank();
+		if (this.rankings.has(teamNumber)) {
+			return this.rankings.get(teamNumber).rank;	
+		} else {
+			return this.team(teamNumber).eventRank();
+		}
 	}
 	
 	team(teamNumber) {
@@ -39,21 +55,50 @@ export class FtcEvent {
 	}
 	
 	teamsByRank() {
-		console.debug(sortObjectArray(
-				Array.from(this.teams.values()).filter((t) => !!t.eventRank()),
-				(x) => x.eventRank()
-			));
+		// console.debug(sortObjectArray(
+		// 		Array.from(this.teams.values()).filter((t) => !!t.eventRank()),
+		// 		(x) => x.eventRank()
+		// 	));
 		return sortObjectArray(
-			Array.from(this.teams.values()).filter((t) => !!t.eventRank()),
-			(x) => x.eventRank()
+			Array.from(this.teams.values()).filter((t) => {
+				return !!t.eventRank() || this.rankings.has(t.teamNumber);
+			}),
+			(x) => {
+				// return this.rankings.get(x.teamNumber).rank;
+				return x.eventRank();
+			}
 		);
 	}
 	
 	hasNextMatch() {
-		return Array.from(this.matches.values()).filter((m) => !m.hasBeenPlayed).length;
+		return Array.from(this.matches.values()).filter((m) => !m.hasBeenPlayed).length > 0;
 	}
 	nextMatch() {
 		return Array.from(this.matches.values()).find((m) => !m.hasBeenPlayed);
+	}
+	currentMatch() {
+		const n = this.nextMatch().id;
+		if (n > 1) {
+			return Array.from(this.matches.values()).find((m) => m.id == (n - 1));
+			// return Array.from(this.matches.values())[n - 1];
+		} else {
+			return null;
+		}
+	}
+	
+}
+
+export class FtcAwardGiven {
+	season;
+	eventCode;
+	teamNumber;
+	type;
+	placement;
+	divisionName;
+	personName;
+	
+	constructor() {
+		
 	}
 	
 }
@@ -106,6 +151,14 @@ export class FtcMatch {
 		return `${this.tournamentLevel.replace("Quals", "Qualification Match").replace("DoubleElim", "Tournament Match")} ${this.isTournament() ? this.series : this.id}`;
 	}
 	
+	redTeams() {
+		return this.teams.filter((t) => t.alliance == 'Red');
+	}
+
+	blueTeams() {
+		return this.teams.filter((t) => t.alliance == 'Blue');
+	}
+	
 	totalPointsRed() {
 		if (this.hasBeenPlayed) {
 			return this.scores.red.totalPoints;
@@ -141,7 +194,11 @@ export class FtcMatch {
 
 export class FtcTeam {
 	teamNumber;
+	city;
+	schoolName;
+	state;
 	stats;
+	awards;
 	
 	eventRank() {
 		if (Object.hasOwn(this, 'stats') && !!this.stats) {
@@ -207,6 +264,34 @@ class DataApi {
 
 }
 
+export class LocalFtcEventApi extends DataApi {
+	baseUrl = "/api/ftc/";
+
+	constructor(opts = {}) {
+		super();
+		if (Object.hasOwn(opts, "seasonCode")) {
+			this.seasonCode = opts.seasonCode;
+		}
+	}
+	
+	getEventAdvancementData(eventCode, season = null) {
+		season ??= this.seasonCode;
+		
+		return fetch(`${this.baseUrl}?what=advancement&season=${season}&eventCode=${eventCode}`);
+	}
+	
+	getLeagueRankings(regionCode, leagueCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}?what=league-rankings&season=${season}&regionCode=${regionCode}&leagueCode=${leagueCode}`);		
+	}
+	
+	getEventRankings(eventCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}?what=event-rankings&season=${season}&eventCode=${eventCode}`);		
+	}
+
+}
+
 export class FtcScoutApi extends DataApi {
 	baseUrl = "https://api.ftcscout.org/rest/v1/";
 	seasonCode = "";
@@ -264,6 +349,16 @@ export class FtcScoutApi extends DataApi {
 		"stats": "stats"
 	}
 
+	static eventAwardMapper = {
+		"eventCode": "eventCode",
+		"season": "season",
+		"teamNumber": "teamNumber",
+		"type": "type",
+		"placement": "placement",
+		"divisionName": "divisionName",
+		"personName": "personName",
+	}
+
 	constructor(opts = {}) {
 		super();
 		if (Object.hasOwn(opts, "seasonCode")) {
@@ -274,6 +369,11 @@ export class FtcScoutApi extends DataApi {
 	getEventMatchesData(eventCode, season = null) {
 		season ??= this.seasonCode;
 		return fetch(`${this.baseUrl}events/${season}/${eventCode}/matches`);
+	}
+
+	getEventAwardsData(eventCode, season = null) {
+		season ??= this.seasonCode;
+		return fetch(`${this.baseUrl}events/${season}/${eventCode}/awards`);
 	}
 
 	getEventData(eventCode, season = null) {
@@ -289,8 +389,13 @@ export class FtcScoutApi extends DataApi {
 
 	getTeamData(teamCode) {
 		return fetch(`${this.baseUrl}teams/${teamCode}`);
-
 	}
+
+	getTeamEvents(teamCode, seasonCode) {
+		seasonCode ??= this.seasonCode;
+		return fetch(`${this.baseUrl}teams/${teamCode}/events/${seasonCode}`);
+	}
+
 
 	async createEvent(eventCode, season = null) {
 		season ??= this.seasonCode;
@@ -350,19 +455,50 @@ export class FtcScoutApi extends DataApi {
 			event.teams.set(`${t.teamNumber}`, t);
 		});
 	}
+
+	async addAwardsToEvent(event) {
+		const awardData = await this.getEventAwardsData(event.eventCode, event.seasonCode).then((results) => results.json());
+		awardData.forEach((x) => {
+			const award = new FtcAwardGiven();
+			Object.entries(FtcScoutApi.eventAwardMapper).forEach(([a, b]) => {
+				award[a] = x[b];
+			});
+			
+			event.awards.push(award);
+		});
+		Object.entries(
+			Object.groupBy(event.awards, (a) => a.teamNumber)
+		).map(([teamNumber, awards]) => {
+			event.teams.get(teamNumber).awards = awards;
+		})
+	}	
+	
+	async getRankingsFromFtcApi(event, season = null) {
+		season ??= this.seasonCode;
+		const api = new LocalFtcEventApi({season: season ?? this.seasonCode });
+
+		const rankingData = await api.getEventRankings(event.eventCode, season).then((results) => results.json());
+		rankingData.rankings.forEach((x) => {
+			event.rankings.set(x.teamNumber, x);
+		});
+		Array.from(event.teams.values()).forEach((t) => {
+			t.stats.rank = event.rankings.get(t.teamNumber).rank;
+		})
+	}
 	
 	async loadEvent(eventCode, season = null) {
 		const event = await this.createEvent(eventCode, season);
 		await this.addMatchesToEvent(event);
 		await this.addTeamsToEvent(event);
-
+		await this.addAwardsToEvent(event);
+		await this.getRankingsFromFtcApi(event);
 		return event;
 	}
 
 }
 
 export class DcsApi extends FtcScoutApi {
-	baseUrl = "http://dcsrobotics.club:3000/";
+	baseUrl = "https://dcsrobotics.club:3000/";
 	
 	getEventMatchesData(eventCode, season = null) {
 		season ??= this.seasonCode;

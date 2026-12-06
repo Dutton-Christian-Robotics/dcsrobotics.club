@@ -158,7 +158,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2027"
 			},
 		]
 	},
@@ -230,7 +230,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2027"
 			},
 		]
 	},
@@ -402,7 +402,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -413,7 +413,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -457,7 +457,7 @@ export const people = [
 			{
 				role: "Mentor",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -468,7 +468,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -479,7 +479,7 @@ export const people = [
 			{
 				role: "Member",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -743,7 +743,7 @@ export const people = [
 			{
 				role: "Mentor",
 				start: "2025",
-				end: "?"
+				end: "2026"
 			},
 		]
 	},
@@ -882,12 +882,23 @@ export const people = [
 		]
 	},
 	{
-		lastName: "Griffin",
+		lastName: "Griffen",
 		firstName: "Gavin",
 		roles: [
 			{
 				role: "Member",
 				start: "2021",
+				end: "2023"
+			},
+		]
+	},
+	{
+		lastName: "Griffen",
+		firstName: "Jason",
+		roles: [
+			{
+				role: "Mentor",
+				start: "2022",
 				end: "2023"
 			},
 		]
@@ -1611,11 +1622,32 @@ export const people = [
 		lastName: "Daley",
 		firstName: "Zander",
 		roles: [
-			// don't know if he was beyond 2018-2019
 			{
 				role: "Member",
 				start: "2018",
 				end: "2019"
+			},
+		]
+	},
+	{
+		lastName: "Bradley",
+		firstName: "Weston",
+		roles: [
+			{
+				role: "Member",
+				start: "2026",
+				end: "?",
+			},
+		]
+	},
+	{
+		lastName: "Burgess",
+		firstName: "Yeshaya",
+		roles: [
+			{
+				role: "Member",
+				start: "2026",
+				end: "?",
 			},
 		]
 	},
